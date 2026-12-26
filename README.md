@@ -1,7 +1,7 @@
 # MoST: Zero-Shot Monocular Semantic Topological Localization in Underground Parking Lots
 
 > **Release Notice / 开源声明**
-> Source code and benchmark database will be publicly released upon acceptance of the paper.
+> Source code and benchmark dataset will be publicly released upon acceptance of the paper.
 > 本项目完整源代码与地下车库基准数据集将在论文被接收后正式开源。
 
 ---
@@ -12,7 +12,7 @@ This repository hosts the interactive project website and release placeholders f
 
 - **Interactive Project Website**: Hosted from [`web/`](./web/) via GitHub Pages (supports one-click **EN / 中文** switching and synchronized monocular input + semantic perception + OSM localization playback).
 - **Source Code**: See [`CODE/README.md`](./CODE/README.md) *(will be open-sourced upon paper acceptance)*.
-- **Benchmark Database & OSM Vector Prior**: See [`DATABASE/README.md`](./DATABASE/README.md) *(will be open-sourced upon paper acceptance)*.
+- **Benchmark Dataset & OSM Vector Prior**: See [`DATASET/README.md`](./DATASET/README.md) *(will be open-sourced upon paper acceptance)*.
 
 ---
 
@@ -34,7 +34,7 @@ This repository hosts the interactive project website and release placeholders f
 ├── .github/workflows/deploy-pages.yml   # Automated GitHub Pages deployment
 ├── CODE/
 │   └── README.md                        # Code release notice & module roadmap
-├── DATABASE/
+├── DATASET/
 │   └── README.md                        # Dataset & OSM map release notice
 ├── web/                                 # Static GitHub Pages project website
 │   ├── index.html

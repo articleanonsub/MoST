@@ -71,7 +71,7 @@
         modalTitle.textContent = t("modal.db_title");
         modalBody.innerHTML = isZh
           ? `
-            <p>详情请查看仓库中的 <code>DATABASE/README.md</code>。</p>
+            <p>详情请查看仓库中的 <code>DATASET/README.md</code>。</p>
             <ul>
               <li><strong>场地规模：</strong>约 68,000 m²（298.4 × 244.2 m）、1,397 个车位、A/B/C/D 四分区大型地下车库</li>
               <li><strong>测试轨迹：</strong>300 条无重复实采轨迹，累计 71,835 帧、总里程 15.92 km（5 Hz、960×540 单目流）</li>
@@ -79,7 +79,7 @@
             </ul>
           `
           : `
-            <p>See <code>DATABASE/README.md</code> in the repository for full details.</p>
+            <p>See <code>DATASET/README.md</code> in the repository for full details.</p>
             <ul>
               <li><strong>Facility:</strong> ~68,000 m² (298.4 × 244.2 m), 1,397 parking stalls across 4 zones (A, B, C, D)</li>
               <li><strong>Trajectories:</strong> 300 non-overlapping real trajectories, 71,835 frames, 15.92 km (5 Hz 960×540 monocular stream)</li>
@@ -111,13 +111,13 @@
 
     document.querySelectorAll(".js-db-link").forEach((a) => {
       if (links.isRemoteGitHub) {
-        a.href = links.databaseUrl;
+        a.href = links.datasetUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
       } else {
         a.addEventListener("click", (e) => {
           e.preventDefault();
-          openReleaseModal("database");
+          openReleaseModal("dataset");
         });
       }
     });

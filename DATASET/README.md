@@ -1,4 +1,4 @@
-# MoST — Underground Parking Benchmark Database & 2D OSM Vector Map
+# MoST — Underground Parking Benchmark Dataset & 2D OSM Vector Map
 
 > **Status: Pending Paper Acceptance / 论文审稿中**
 >
@@ -26,7 +26,7 @@
 ## Planned Release Structure
 
 ```text
-DATABASE/
+DATASET/
 ├── osm_maps/
 │   ├── parking_map.osm              # Standard 2D OSM XML architectural & semantic blueprint
 │   └── semantic_arrow_map.json      # Parsed 0.96 MB semantic-topological vector prior
