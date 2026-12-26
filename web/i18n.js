@@ -10,7 +10,6 @@ window.MOST_I18N = {
     "nav.db_link": "DATABASE",
     "nav.demo": "Live Demo",
     "nav.overview": "Platform",
-    "nav.results": "Key Figures",
     "nav.release": "Code & Data",
 
     "hero.kicker": "Visual-Database-Free Monocular Streaming Global Initialization",
@@ -82,14 +81,6 @@ window.MOST_I18N = {
     "fig2.cap_title": "Figure 2 — Acquisition platform, 68,000 m² 4-zone OSM prior, and cross-zone visual aliasing.",
     "fig2.cap_desc": "Ackermann mobile platform with ZED 2i (only 5 Hz 960×540 left monocular RGB used online, mount height ≈ 1.48 m), 300 non-overlapping trajectories totaling 71,835 frames (15.92 km), and repetitive-pillar feature mismatches across aisles.",
 
-    "sec3.eyebrow": "Key Results & Figures",
-    "sec3.title": "Key experimental results and visual figures.",
-    "fig3.cap_title": "Qualitative OSM Localization & Non-Rigid Trajectory Correction",
-    "fig4.cap_title": "Localization Error CDF (ATE & Heading)",
-    "fig5.cap_title": "Edge Accuracy–GPU Efficiency & Runtime Breakdown",
-    "fig6.cap_title": "OBRC Empirical False-Lock Rate Control",
-    "fig7.cap_title": "Uncalibrated Camera-Height Blind Recovery (0.6×–1.4×)",
-
     "sec6.eyebrow": "Open-Source Roadmap & Citation",
     "sec6.title": "CODE and DATABASE will be publicly released upon paper acceptance.",
     "sec6.lead": "To comply with double-blind review policies, source code and raw benchmark files are withheld during review and staged under dedicated repository folders ready for release upon acceptance.",
@@ -123,7 +114,6 @@ window.MOST_I18N = {
     "nav.db_link": "DATABASE 数据集",
     "nav.demo": "定位演示",
     "nav.overview": "平台与场景",
-    "nav.results": "结果图集",
     "nav.release": "开源计划",
 
     "hero.kicker": "免视觉建库 · 单目流式全局初始化框架",
@@ -194,14 +184,6 @@ window.MOST_I18N = {
     "chal.3_desc": "免标定相机离地高度 hc 与长距离单目 VO 弯曲及急转弯偏航跳变紧密耦合，导致刚性配准失效并使流式判决中的误锁损失失去单调性。",
     "fig2.cap_title": "图 2 — 阿克曼采集平台、68,000 m² 四分区 OSM 底图与跨区周期柱网视觉歧义。",
     "fig2.cap_desc": "平台搭载 ZED 2i（在线定位仅使用 5 Hz、960×540 左目单目流，架高约 1.48 m），在 1,397 个车位实采 300 条无重复测试轨迹（累计 71,835 帧、15.92 km）。",
-
-    "sec3.eyebrow": "核心结果与重要图表",
-    "sec3.title": "关键实验结果与核心可视化图表。",
-    "fig3.cap_title": "三类典型地下车库走廊定性定位与非刚性矫正结果",
-    "fig4.cap_title": "十二种方法定位误差累积分布（ATE 与航向误差）",
-    "fig5.cap_title": "端侧精度-GPU 算力帕累托分布与单帧耗时拆解",
-    "fig6.cap_title": "OBRC 五档目标风险水平实测误锁率控制",
-    "fig7.cap_title": "免标定物理相机高度盲恢复（0.6×–1.4× 尺度扰动）",
 
     "sec6.eyebrow": "代码与数据集开源计划",
     "sec6.title": "CODE 与 DATABASE 将在论文被接收后正式开源。",
