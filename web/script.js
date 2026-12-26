@@ -50,51 +50,41 @@
         modalTitle.textContent = t("modal.code_title");
         modalBody.innerHTML = isZh
           ? `
-            <p><strong>开源状态：</strong>论文审稿中 —— <strong>完整代码将在论文被接收后正式开源</strong>（对应仓库文件：<code>CODE/README.md</code>）。</p>
-            <p>录用后将开放以下核心模块与复现脚本：</p>
+            <p>详情请查看仓库中的 <code>CODE/README.md</code>。</p>
             <ul>
               <li><code>scripts/vo/</code>：双向光流、五点法本质矩阵与零扭转 Rodrigues 路面稳姿</li>
               <li><code>scripts/segmentation/</code> &amp; <code>scripts/arrow/</code>：PP-LiteSeg 语义分割与 C4 旋转增强 BEVArrowNet</li>
               <li><code>scripts/localization/</code>：GP-MPP 概率配准（布朗核 + 转弯铰链核）、两步变分 GP-EM 与 OBRC 流式风险锁定</li>
-              <li><code>scripts/evaluation/</code>：300 条轨迹基准评估、同覆盖消融与高度扰动测试脚本</li>
+              <li><code>scripts/evaluation/</code>：300 条轨迹基准评估与复现脚本</li>
             </ul>
-            <p style="color:var(--muted);font-size:0.83rem;">提示：部署至任意匿名 GitHub Pages 后，本按钮将自动直链至仓库内的 <code>CODE/README.md</code>。</p>
           `
           : `
-            <p><strong>Release Status:</strong> Under review — <strong>the full source code will be publicly open-sourced upon paper acceptance</strong> (repository file: <code>CODE/README.md</code>).</p>
-            <p>Planned public modules upon acceptance:</p>
+            <p>See <code>CODE/README.md</code> in the repository for full details.</p>
             <ul>
               <li><code>scripts/vo/</code>: Bidirectional LK optical flow, 5-point Essential matrix &amp; zero-twist Rodrigues leveling</li>
-              <li><code>scripts/segmentation/</code> &amp; <code>scripts/arrow/</code>: Frozen PP-LiteSeg &amp; C4-equivariant BEVArrowNet</li>
+              <li><code>scripts/segmentation/</code> &amp; <code>scripts/arrow/</code>: PP-LiteSeg &amp; C4-equivariant BEVArrowNet</li>
               <li><code>scripts/localization/</code>: GP-MPP drift marginalization (Brownian + Turn-Hinge), 2-step GP-EM &amp; OBRC locking</li>
-              <li><code>scripts/evaluation/</code>: Full 300-trajectory benchmark, matched-coverage ablation &amp; height stress scripts</li>
+              <li><code>scripts/evaluation/</code>: 300-trajectory benchmark evaluation scripts</li>
             </ul>
-            <p style="color:var(--muted);font-size:0.83rem;">Note: Once hosted on GitHub Pages, this button automatically opens <code>CODE/README.md</code> in the repository.</p>
           `;
       } else {
         modalTitle.textContent = t("modal.db_title");
         modalBody.innerHTML = isZh
           ? `
-            <p><strong>开源状态：</strong>论文审稿中 —— <strong>实测基准数据集与二维 OSM 矢量地图将在论文被接收后正式开源</strong>（对应仓库文件：<code>DATABASE/README.md</code>）。</p>
-            <p>数据规格概览：</p>
+            <p>详情请查看仓库中的 <code>DATABASE/README.md</code>。</p>
             <ul>
-              <li><strong>场地规模：</strong>约 68,000 m²（298.4 × 244.2 m）、1,397 个车位、A/B/C/D 四分区在营大型地下车库</li>
+              <li><strong>场地规模：</strong>约 68,000 m²（298.4 × 244.2 m）、1,397 个车位、A/B/C/D 四分区大型地下车库</li>
               <li><strong>测试轨迹：</strong>300 条无重复实采轨迹，累计 71,835 帧、总里程 15.92 km（5 Hz、960×540 单目流）</li>
               <li><strong>矢量先验：</strong>0.96 MB 二维 OSM 矢量底图（658 根立柱、201 处斑马线、239 枚七类有向箭头、89 条道路中心线）</li>
-              <li><strong>隐私合规：</strong>公开发布前完成车牌与行人隐私脱敏处理</li>
             </ul>
-            <p style="color:var(--muted);font-size:0.83rem;">提示：部署至任意匿名 GitHub Pages 后，本按钮将自动直链至仓库内的 <code>DATABASE/README.md</code>。</p>
           `
           : `
-            <p><strong>Release Status:</strong> Under review — <strong>the underground parking benchmark dataset and 2D OSM vector map will be open-sourced upon paper acceptance</strong> (repository file: <code>DATABASE/README.md</code>).</p>
-            <p>Benchmark specifications:</p>
+            <p>See <code>DATABASE/README.md</code> in the repository for full details.</p>
             <ul>
               <li><strong>Facility:</strong> ~68,000 m² (298.4 × 244.2 m), 1,397 parking stalls across 4 zones (A, B, C, D)</li>
               <li><strong>Trajectories:</strong> 300 non-overlapping real trajectories, 71,835 frames, 15.92 km (5 Hz 960×540 monocular stream)</li>
               <li><strong>2D OSM Prior:</strong> 0.96 MB vector blueprint (658 pillars, 201 zebra crossings, 239 directional arrows, 89 road centerlines)</li>
-              <li><strong>Privacy:</strong> Privacy-sanitized release (license plates and faces anonymized)</li>
             </ul>
-            <p style="color:var(--muted);font-size:0.83rem;">Note: Once hosted on GitHub Pages, this button automatically opens <code>DATABASE/README.md</code> in the repository.</p>
           `;
       }
       modal.classList.add("open");
