@@ -2,47 +2,11 @@
  * Main UI controller for MoST Project Page:
  *   - Bilingual EN / ZH toggle
  *   - Smart GitHub CODE / DATABASE link resolver + local preview modal
- *   - Interactive 4-stage method stepper & equations
- *   - Benchmark Table 1 paradigm filtering
  *   - Image lightbox zoom & BibTeX copy
  *   - Sticky nav scrollspy
  */
 (function () {
   "use strict";
-
-  const METHOD_FORMULAS = [
-    {
-      prefix: "m.s1_",
-      html: `
-        <div><strong>R</strong><sub>corr</sub> = <strong>I</strong><sub>3</sub> + [<em>v</em>]<sub>×</sub> + <span style="white-space:nowrap;">1 / (1 + <em>c</em>)</span> · [<em>v</em>]<sub>×</sub><sup>2</sup>, &nbsp; <em>v</em> = n̂<sub>j</sub><sup>c</sup> × n<sub>tgt</sub></div>
-        <div style="margin-top:8px;">γ<sub>k</sub> = median<sub>n ∈ I<sub>gnd</sub></sub> ( (<em>X</em><sub>1,n</sub> − Δ<strong>R</strong><sub>k</sub> <em>X</em><sub>0,n</sub>)<sup>⊤</sup> Δ<strong>v̂</strong><sub>k</sub> ), &nbsp; <em>h</em><sub>c</sub> ≡ 1</div>
-      `,
-    },
-    {
-      prefix: "m.s2_",
-      html: `
-        <div><em>J</em>(Θ, 𝒜) = ln <em>p</em>(<em>h</em><sub>c</sub>) + ℒ<sub>GP-MPP</sub>(Θ, 𝒜) + ln <em>p</em><sub>void</sub>(x̂<sub>b</sub>) + ln <em>p</em><sub>path</sub>(x̂<sub>b</sub>)</div>
-        <div style="margin-top:8px;"><strong>K</strong><sub>VO</sub>(ξ, ξ′) = σ<sub>drift</sub><sup>2</sup> <em>k</em><sub>BM</sub>(ξ, ξ′)<strong>I</strong><sub>2</sub> + Σ<sub>r=1..R</sub> σ<sub>turn</sub><sup>2</sup> <strong>φ</strong><sub>r</sub>(ξ)<strong>φ</strong><sub>r</sub>(ξ′)<sup>⊤</sup></div>
-        <div style="margin-top:8px;">x̂<sub>b</sub>(ξ) = <em>a</em>·<em>z</em>(ξ) + <em>b</em> + <strong>k</strong><sub>VO</sub>(ξ, 𝒜) <strong>Σ</strong><sub>𝒜</sub><sup>−1</sup> <strong>r</strong><sub>𝒜</sub></div>
-      `,
-    },
-    {
-      prefix: "m.s3_",
-      html: `
-        <div><em>p</em><sub>1,b</sub> = Σ<sub>m ∈ 𝒩<sub>agg</sub></sub> <em>w</em><sub>m</sub>, &nbsp; <em>w</em><sub>m</sub> = softmax(<em>J</em>(Θ̂<sub>m</sub>))</div>
-        <div style="margin-top:8px;">Δ<em>J</em><sub>cor,b</sub> = ln ( <em>p</em><sub>1,b</sub> / (1 − <em>p</em><sub>1,b</sub>) )</div>
-      `,
-    },
-    {
-      prefix: "m.s4_",
-      html: `
-        <div>τ<sub>t+1</sub> = Π<sub>[0, τ<sub>max</sub>(α)]</sub>( τ<sub>t</sub> + η·(α<sub>tgt</sub> − r̂<sub>t</sub>) ), &nbsp; α<sub>tgt</sub> = (2/3)α</div>
-        <div style="margin-top:8px;">(1 / <em>T</em>) Σ<sub>t=1..T</sub> ℙ(<em>E</em><sub>t</sub>) ≤ α<sub>tgt</sub> (1 + 1 / (η<em>T</em>)) + ε<sub>cal</sub></div>
-      `,
-    },
-  ];
-
-  let activeMethodStep = 0;
 
   function getLang() {
     return window.__mostLang || "en";
@@ -70,40 +34,7 @@
       }
     });
 
-    renderMethodStep(activeMethodStep);
     window.dispatchEvent(new CustomEvent("most:langchange", { detail: { lang: window.__mostLang } }));
-  }
-
-  function renderMethodStep(stepIdx) {
-    activeMethodStep = stepIdx;
-    const cfg = METHOD_FORMULAS[stepIdx] || METHOD_FORMULAS[0];
-    const p = cfg.prefix;
-
-    document.querySelectorAll(".method-tab").forEach((btn, idx) => {
-      const active = idx === stepIdx;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
-
-    const titleEl = document.getElementById("method-panel-title");
-    const descEl = document.getElementById("method-panel-desc");
-    const bulletsEl = document.getElementById("method-panel-bullets");
-    const flabelEl = document.getElementById("method-formula-label");
-    const fmathEl = document.getElementById("method-formula-math");
-    const fnoteEl = document.getElementById("method-formula-note");
-
-    if (titleEl) titleEl.textContent = t(`${p}title`);
-    if (descEl) descEl.textContent = t(`${p}desc`);
-    if (bulletsEl) {
-      bulletsEl.innerHTML = `
-        <li>${t(`${p}b1`)}</li>
-        <li>${t(`${p}b2`)}</li>
-        <li>${t(`${p}b3`)}</li>
-      `;
-    }
-    if (flabelEl) flabelEl.textContent = t(`${p}flabel`);
-    if (fmathEl) fmathEl.innerHTML = cfg.html;
-    if (fnoteEl) fnoteEl.textContent = t(`${p}fnote`);
   }
 
   function setupRepoLinksAndModal() {
@@ -309,13 +240,8 @@
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    document.querySelectorAll(".method-tab").forEach((btn) => {
-      btn.addEventListener("click", () => renderMethodStep(Number(btn.dataset.methodStep || 0)));
-    });
-
     applyLanguage("en");
     setupRepoLinksAndModal();
-    setupBenchmarkFilter();
     setupLightbox();
     setupBibtexCopy();
     setupScrollSpy();

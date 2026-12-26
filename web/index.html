@@ -140,10 +140,8 @@
       <a class="nav-brand" href="#top">Mo<span>ST</span></a>
       <div class="nav-links">
         <a href="#demo" data-i18n="nav.demo">Live Demo</a>
-        <a href="#overview" data-i18n="nav.overview">Overview</a>
-        <a href="#method" data-i18n="nav.method">Method</a>
-        <a href="#results" data-i18n="nav.results">Results</a>
-        <a href="#analysis" data-i18n="nav.analysis">Analysis</a>
+        <a href="#overview" data-i18n="nav.overview">Platform</a>
+        <a href="#results" data-i18n="nav.results">Key Figures</a>
         <a href="#release" data-i18n="nav.release">Code &amp; Data</a>
       </div>
       <div class="lang-switch" role="group" aria-label="Language switch">
@@ -391,222 +389,41 @@
       </div>
     </section>
 
-    <!-- ==================== 03. METHOD ARCHITECTURE ==================== -->
-    <section id="method" class="band-soft" aria-labelledby="method-title">
+    <!-- ==================== 03. KEY VISUAL RESULTS GALLERY ==================== -->
+    <section id="results" class="band-soft" aria-labelledby="results-title">
       <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">
               <span class="section-number">03</span>
-              <span data-i18n="sec3.eyebrow">Method Architecture</span>
+              <span data-i18n="sec3.eyebrow">Key Results &amp; Figures</span>
             </p>
-            <h2 id="method-title" data-i18n="sec3.title">Four coupled stages from raw monocular frames to risk-controlled global locking.</h2>
-            <p class="lead" data-i18n="sec3.lead">
-              MoST decouples perception from appearance matching by building a normalized-height semantic topology frontend, analytically marginalizing continuous VO drift in a GP-MPP backend, refining multi-hypothesis Sim(2) modes, and enforcing an online Bayes-risk locking budget.
-            </p>
+            <h2 id="results-title" data-i18n="sec3.title">Key experimental results and visual figures.</h2>
           </div>
         </div>
 
-        <figure class="figure-card">
+        <figure class="figure-card" style="margin-bottom:22px;">
           <img
-            src="assets/figs/most_pipeline_arch_v2.png"
-            alt="MoST system architecture overview"
+            src="assets/figs/fig3_qualitative_osm.png"
+            alt="Qualitative trajectory localization and GP-MPP correction on three typical corridors"
             class="js-lightbox-img"
-            data-caption="Figure 1: MoST end-to-end streaming architecture."
+            data-caption="Qualitative OSM Localization — Straight aisle (tid=287), dual 90° sharp turns (tid=275), and multi-turn symmetric corridor (tid=253)."
           >
           <figcaption>
-            <strong data-i18n="fig1.cap_title">Figure 1 — End-to-end MoST pipeline.</strong>
-            <span data-i18n="fig1.cap_desc">Given only {I_k, t_k}, intrinsics K, and a 2D OSM vector map, MoST runs incrementally across batches to output both the GP-corrected posterior trajectory and terminal global pose + recovered camera height ĥc.</span>
+            <strong data-i18n="fig3.cap_title">Qualitative OSM Localization &amp; Non-Rigid Trajectory Correction</strong>
           </figcaption>
         </figure>
 
-        <!-- Interactive 4-Stage Stepper -->
-        <div class="method-tabs" role="tablist" aria-label="MoST algorithm modules">
-          <button type="button" class="method-tab active" data-method-step="0" role="tab" aria-selected="true">
-            <span class="step-idx" data-i18n="m.tab1_idx">Stage 01</span>
-            <strong data-i18n="m.tab1_title">Scale-Free Local Topology</strong>
-          </button>
-          <button type="button" class="method-tab" data-method-step="1" role="tab" aria-selected="false">
-            <span class="step-idx" data-i18n="m.tab2_idx">Stage 02</span>
-            <strong data-i18n="m.tab2_title">GP-MPP Probabilistic Model</strong>
-          </button>
-          <button type="button" class="method-tab" data-method-step="2" role="tab" aria-selected="false">
-            <span class="step-idx" data-i18n="m.tab3_idx">Stage 03</span>
-            <strong data-i18n="m.tab3_title">Multi-Hypothesis GP-EM</strong>
-          </button>
-          <button type="button" class="method-tab" data-method-step="3" role="tab" aria-selected="false">
-            <span class="step-idx" data-i18n="m.tab4_idx">Stage 04</span>
-            <strong data-i18n="m.tab4_title">OBRC Trajectory Locking</strong>
-          </button>
-        </div>
-
-        <div class="method-detail-card" id="method-detail-panel">
-          <div>
-            <h3 id="method-panel-title" data-i18n="m.s1_title">1. Normalized-Scale Semantic Topology Construction</h3>
-            <p id="method-panel-desc" data-i18n="m.s1_desc">...</p>
-            <ul class="method-bullets" id="method-panel-bullets">
-              <li data-i18n="m.s1_b1"></li>
-              <li data-i18n="m.s1_b2"></li>
-              <li data-i18n="m.s1_b3"></li>
-            </ul>
-          </div>
-          <div class="formula-box">
-            <div class="formula-label" id="method-formula-label" data-i18n="m.s1_flabel">Zero-Twist Rodrigues Leveling</div>
-            <div class="formula-math" id="method-formula-math"></div>
-            <p class="formula-note" id="method-formula-note" data-i18n="m.s1_fnote"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 04. QUANTITATIVE BENCHMARK ==================== -->
-    <section id="results" aria-labelledby="results-title">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">
-              <span class="section-number">04</span>
-              <span data-i18n="sec4.eyebrow">Quantitative Benchmark · 300 Real Trajectories</span>
-            </p>
-            <h2 id="results-title" data-i18n="sec4.title">Leading visual-DB-free accuracy at a fraction of edge GPU compute.</h2>
-            <p class="lead" data-i18n="sec4.lead">
-              Evaluated across 12 methods spanning 5 paradigms on 300 real trajectories (71,835 frames, 15.92 km) on a unified NVIDIA GTX 1660 edge platform. Best column values are shaded light red (bold) and second-best light orange.
-            </p>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-pills" id="benchmark-filters" role="group" aria-label="Filter methods by paradigm">
-            <button type="button" class="filter-pill active" data-filter="all" data-i18n="filter.all">All Methods (12)</button>
-            <button type="button" class="filter-pill" data-filter="vdb" data-i18n="filter.vdb">Visual DB Ref.</button>
-            <button type="button" class="filter-pill" data-filter="bev" data-i18n="filter.bev">BEV Matching</button>
-            <button type="button" class="filter-pill" data-filter="ray" data-i18n="filter.ray">Floorplan Ray</button>
-            <button type="button" class="filter-pill" data-filter="topo" data-i18n="filter.topo">Semantic Topo</button>
-            <button type="button" class="filter-pill" data-filter="ours" data-i18n="filter.ours">MoST (Ours)</button>
-          </div>
-          <div class="table-legend">
-            <span class="legend-chip"><span class="legend-box best"></span><span data-i18n="tbl.legend_best">Best in column</span></span>
-            <span class="legend-chip"><span class="legend-box second"></span><span data-i18n="tbl.legend_second">Second best</span></span>
-          </div>
-        </div>
-
-        <div class="table-wrap" style="margin-bottom:26px;">
-          <table class="data-table" id="benchmark-table">
-            <thead>
-              <tr>
-                <th rowspan="2" data-i18n="tbl.h_cat">Paradigm</th>
-                <th rowspan="2" data-i18n="tbl.h_method">Method</th>
-                <th colspan="4" data-i18n="tbl.h_g1">Localization Performance (300 Trajectories)</th>
-                <th colspan="2" data-i18n="tbl.h_g2">All-300 Terminal Median</th>
-                <th colspan="2" data-i18n="tbl.h_g3">Converged Mean</th>
-                <th colspan="3" data-i18n="tbl.h_g4">Edge Cost (GTX 1660)</th>
-              </tr>
-              <tr>
-                <th>Gated (%) ↑</th>
-                <th>Prec (%) ↑</th>
-                <th>F1 (%) ↑</th>
-                <th>FL (%) ↓</th>
-                <th data-i18n="tbl.h_pos">Pos (m) ↓</th>
-                <th data-i18n="tbl.h_yaw">Yaw (°) ↓</th>
-                <th>ATE (m) ↓</th>
-                <th data-i18n="tbl.h_yaw">Yaw (°) ↓</th>
-                <th>FPS ↑</th>
-                <th>CPU (%) ↓</th>
-                <th>GPU (%) ↓</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-cat="vdb">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_vdb">Visual DB Ref.</span></td>
-                <td>HLoc</td>
-                <td>76.7</td><td>82.4</td><td>79.4</td><td>16.3</td>
-                <td class="second">0.06</td><td class="second">0.10</td>
-                <td>13.53</td><td>18.66</td><td>3.39</td><td>50.1</td><td>48.0</td>
-              </tr>
-              <tr data-cat="vdb">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_vdb">Visual DB Ref.</span></td>
-                <td>MixVPR</td>
-                <td class="second">84.3</td><td>86.1</td><td class="second">85.2</td><td>13.7</td>
-                <td class="second">0.06</td><td class="best">0.08</td>
-                <td>10.20</td><td>13.06</td><td>3.00</td><td>50.4</td><td>46.1</td>
-              </tr>
-              <tr data-cat="vdb">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_vdb">Visual DB Ref.</span></td>
-                <td>MegaLoc</td>
-                <td class="best">88.0</td><td class="second">88.9</td><td class="best">88.4</td><td>11.0</td>
-                <td class="best">0.05</td><td class="best">0.08</td>
-                <td class="best">6.10</td><td class="best">7.85</td><td>2.77</td><td>50.8</td><td>50.6</td>
-              </tr>
-              <tr data-cat="bev">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_bev">BEV Matching</span></td>
-                <td>OrienterNet</td>
-                <td>46.0</td><td>87.3</td><td>60.3</td><td class="best">6.7</td>
-                <td>67.48</td><td>159.61</td><td>8.72</td><td>15.95</td><td>3.23</td><td class="second">6.3</td><td>93.4</td>
-              </tr>
-              <tr data-cat="bev">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_bev">BEV Matching</span></td>
-                <td>OSMLoc</td>
-                <td>45.3</td><td>54.6</td><td>49.5</td><td>37.7</td>
-                <td>22.29</td><td>7.94</td><td>30.40</td><td>39.05</td><td>1.52</td><td class="best">6.2</td><td>96.0</td>
-              </tr>
-              <tr data-cat="ray">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_ray">Floorplan Ray</span></td>
-                <td>F3Loc</td>
-                <td>12.0</td><td>19.3</td><td>14.8</td><td>50.3</td>
-                <td>76.98</td><td>133.51</td><td>47.47</td><td>67.64</td><td>8.75</td><td>50.8</td><td>46.0</td>
-              </tr>
-              <tr data-cat="ray">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_ray">Floorplan Ray</span></td>
-                <td>UnLoc</td>
-                <td>17.7</td><td>30.3</td><td>22.3</td><td>40.7</td>
-                <td>91.64</td><td>148.23</td><td>42.77</td><td>59.64</td><td>8.10</td><td>6.7</td><td>75.1</td>
-              </tr>
-              <tr data-cat="topo">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_topo">Semantic Topo</span></td>
-                <td>Semantic-MCL</td>
-                <td>51.7</td><td>57.0</td><td>54.2</td><td>39.0</td>
-                <td>3.52</td><td>5.62</td><td>22.95</td><td>35.77</td><td>21.89</td><td>18.6</td><td class="second">6.8</td>
-              </tr>
-              <tr data-cat="topo">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_topo">Semantic Topo</span></td>
-                <td>TEASER++</td>
-                <td>50.0</td><td>64.1</td><td>56.2</td><td>28.0</td>
-                <td>5.16</td><td>6.38</td><td>21.08</td><td>30.72</td><td>22.92</td><td>18.8</td><td>11.7</td>
-              </tr>
-              <tr data-cat="topo">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_topo">Semantic Topo</span></td>
-                <td>X-View</td>
-                <td>46.0</td><td>53.5</td><td>49.5</td><td>40.0</td>
-                <td>10.25</td><td>7.69</td><td>25.01</td><td>39.23</td><td class="best">23.08</td><td>18.2</td><td>8.0</td>
-              </tr>
-              <tr data-cat="topo">
-                <td><span class="paradigm-badge" data-i18n="tbl.cat_topo">Semantic Topo</span></td>
-                <td>MSG-Loc</td>
-                <td>48.3</td><td>59.7</td><td>53.4</td><td>32.7</td>
-                <td>5.86</td><td>4.84</td><td>22.69</td><td>30.62</td><td class="second">23.07</td><td>17.6</td><td>13.0</td>
-              </tr>
-              <tr data-cat="ours" class="row-ours">
-                <td><span class="paradigm-badge ours" data-i18n="tbl.cat_ours">Ours</span></td>
-                <td><strong>MoST</strong></td>
-                <td>80.0</td><td class="best">89.2</td><td>84.4</td><td class="second">9.7</td>
-                <td>1.25</td><td>1.69</td><td class="second">6.72</td><td class="second">8.74</td>
-                <td>13.95</td><td>12.0</td><td class="best">6.0</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="card-grid-2">
+        <div class="card-grid-2" style="margin-bottom:22px;">
           <figure class="figure-card">
             <img
               src="assets/figs/fig4_error_cdf.png"
               alt="Error cumulative distribution curves across 12 methods"
               class="js-lightbox-img"
-              data-caption="Figure 4: Trajectory ATE and terminal heading error CDF curves."
+              data-caption="Trajectory ATE and terminal heading error CDF curves across 12 methods."
             >
             <figcaption>
-              <strong data-i18n="fig4.cap_title">Figure 4 — Error CDF on converged sets.</strong>
-              <span data-i18n="fig4.cap_desc">(a) Trajectory ATE cumulative distribution and (b) terminal heading error CDF across all 12 methods; red dashed lines indicate the 5 m / 15° inlier gates.</span>
+              <strong data-i18n="fig4.cap_title">Localization Error CDF (ATE &amp; Heading)</strong>
             </figcaption>
           </figure>
           <figure class="figure-card">
@@ -614,44 +431,24 @@
               src="assets/figs/fig5_accuracy_resources.png"
               alt="Edge accuracy vs GPU Pareto frontier and latency breakdown"
               class="js-lightbox-img"
-              data-caption="Figure 5: Comprehensive F1 vs. edge GPU utilization and per-frame timing breakdown."
+              data-caption="Accuracy vs. edge GPU utilization Pareto frontier and per-frame timing breakdown."
             >
             <figcaption>
-              <strong data-i18n="fig5.cap_title">Figure 5 — Pareto efficiency &amp; per-frame timing breakdown.</strong>
-              <span data-i18n="fig5.cap_desc">(a) Comprehensive F1 vs. edge GPU utilization on GTX 1660 showing MoST's low-GPU Pareto dominance; (b) 71.7 ms/frame end-to-end breakdown across perception, VO, and GP-MPP.</span>
+              <strong data-i18n="fig5.cap_title">Edge Accuracy–GPU Efficiency &amp; Runtime Breakdown</strong>
             </figcaption>
           </figure>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== 05. OBRC, HEIGHT STRESS & ABLATION ==================== -->
-    <section id="analysis" class="band-soft" aria-labelledby="analysis-title">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">
-              <span class="section-number">05</span>
-              <span data-i18n="sec5.eyebrow">Risk Control, Height Stress &amp; Ablation</span>
-            </p>
-            <h2 id="analysis-title" data-i18n="sec5.title">Order-invariant risk bounds, calibration-free height recovery, and component attribution.</h2>
-            <p class="lead" data-i18n="sec5.lead">
-              With all perception weights and physical parameters globally frozen, we validate OBRC across 5 risk targets and 50 arrival permutations, sweep synthetic camera heights from 1.06 m to 2.46 m, and ablate 9 individual components at matched ~89.7% lock coverage.
-            </p>
-          </div>
-        </div>
-
-        <div class="card-grid-2" style="margin-bottom:26px;">
+        <div class="card-grid-2">
           <figure class="figure-card">
             <img
               src="assets/figs/fig6_obrc_calibration.png"
               alt="OBRC empirical false-lock rate across target risk levels"
               class="js-lightbox-img"
-              data-caption="Figure 6: OBRC empirical false-lock rate across 5 target risk levels and 50 random permutations."
+              data-caption="OBRC empirical false-lock rate across 5 target risk levels and 50 random permutations."
             >
             <figcaption>
-              <strong data-i18n="fig6.cap_title">Figure 6 — OBRC empirical false-lock rate across α ∈ {5%, 10%, 15%, 20%, 25%}.</strong>
-              <span data-i18n="fig6.cap_desc">Both natural arrival order and the worst-case envelope over 50 random trajectory permutations stay strictly within the FL ≤ α target region (posterior ECE = 0.041).</span>
+              <strong data-i18n="fig6.cap_title">OBRC Empirical False-Lock Rate Control</strong>
             </figcaption>
           </figure>
           <figure class="figure-card">
@@ -659,109 +456,23 @@
               src="assets/figs/fig7a_height_recovery.png"
               alt="Calibration-free camera height recovery under 0.6x to 1.4x scale perturbations"
               class="js-lightbox-img"
-              data-caption="Figure 7: Blind physical camera-height recovery under synthetic scale perturbations."
+              data-caption="Uncalibrated physical camera-height blind recovery from 1.06 m to 2.46 m."
             >
             <figcaption>
-              <strong data-i18n="fig7.cap_title">Figure 7 — Uncalibrated camera-height blind recovery (0.6×–1.4× scale sweep).</strong>
-              <span data-i18n="fig7.cap_desc">Heavy-tailed Student-t prior recovers equivalent heights from 1.06 m to 2.46 m with 1.35–1.60 m inlier ATE; at 2.46 m with OBRC α = 0.05, precision stays 93.2% (FL = 3.7%).</span>
+              <strong data-i18n="fig7.cap_title">Uncalibrated Camera-Height Blind Recovery (0.6×–1.4×)</strong>
             </figcaption>
           </figure>
         </div>
-
-        <h3 style="margin:0 0 12px;font-size:1.06rem;color:var(--deep);" data-i18n="abl.title">
-          Table 2 — Matched-Coverage Single-Component Ablation (~89.7% Lock Coverage, 300 Trajectories)
-        </h3>
-        <div class="table-wrap" style="margin-bottom:26px;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th data-i18n="abl.h_mod">Module</th>
-                <th data-i18n="abl.h_var">Ablation Variant</th>
-                <th>Gated (%) ↑</th>
-                <th>Prec (%) ↑</th>
-                <th>F1 (%) ↑</th>
-                <th>FL (%) ↓</th>
-                <th data-i18n="tbl.h_pos">Pos (m) ↓</th>
-                <th data-i18n="tbl.h_yaw">Yaw (°) ↓</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-ours">
-                <td><span class="paradigm-badge ours" data-i18n="abl.m_full">Full Model</span></td>
-                <td><strong data-i18n="abl.v_full">MoST (Full)</strong></td>
-                <td class="best">80.0</td><td class="best">89.2</td><td class="best">84.4</td><td class="best">9.7</td><td class="best">1.25</td><td class="best">1.69</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_nogp">w/o GP Non-Rigid Drift</td>
-                <td>77.7</td><td>86.9</td><td>82.0</td><td>11.7</td><td>1.35</td><td>2.20</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_noaniso">w/o Anisotropic Obs. Covariance</td>
-                <td>78.0</td><td>87.3</td><td>82.4</td><td>11.3</td><td>1.31</td><td>2.24</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_noknn">w/o Non-Homogeneous k-NN Density</td>
-                <td>78.3</td><td>87.4</td><td>82.6</td><td>11.3</td><td>1.36</td><td>2.14</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_nomark">w/o Semantic &amp; Orientation Marks</td>
-                <td>60.0</td><td>66.9</td><td>63.3</td><td>29.7</td><td>2.05</td><td>3.47</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_nopen">w/o False-Corridor Penalties</td>
-                <td>73.3</td><td>81.8</td><td>77.3</td><td>16.3</td><td>1.53</td><td>1.81</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_sol">Multi-Hyp. Solver</span></td>
-                <td data-i18n="abl.v_nocarry">w/o Cross-Batch Mode Carryover</td>
-                <td class="second">79.3</td><td class="second">88.8</td><td class="second">83.8</td><td class="second">10.0</td><td>1.29</td><td class="second">1.73</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_sol">Multi-Hyp. Solver</span></td>
-                <td data-i18n="abl.v_noref">w/o 4-DoF Centroid Refinement</td>
-                <td>76.3</td><td>85.1</td><td>80.5</td><td>13.3</td><td>1.35</td><td>1.86</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_sol">Multi-Hyp. Solver</span></td>
-                <td data-i18n="abl.v_noagg">w/o Primary Corridor Aggregation</td>
-                <td>79.0</td><td>88.1</td><td>83.3</td><td>10.7</td><td class="second">1.27</td><td class="second">1.73</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_lock">Trajectory Lock</span></td>
-                <td data-i18n="abl.v_noobrc">w/o OBRC (Fixed Single Threshold)</td>
-                <td>60.3</td><td>67.5</td><td>63.7</td><td>29.0</td><td>1.97</td><td>4.23</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <figure class="figure-card">
-          <img
-            src="assets/figs/fig3_qualitative_osm.png"
-            alt="Qualitative trajectory localization and GP-MPP correction on three typical corridors"
-            class="js-lightbox-img"
-            data-caption="Figure 3: Qualitative trajectory localization & GP-MPP non-rigid drift correction on three typical underground parking corridors."
-          >
-          <figcaption>
-            <strong data-i18n="fig3.cap_title">Figure 3 — Qualitative trajectory localization &amp; GP-MPP non-rigid correction across three corridor archetypes.</strong>
-            <span data-i18n="fig3.cap_desc">(a) Periodic-pillar straight aisle (tid=287), (b) dual 90° sharp-turn corridor with GP turn-hinge warp (tid=275), and (c) multi-turn symmetric parallel corridor (tid=253), overlaid with matched semantic-topological nodes and edges.</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- ==================== 06. CODE, DATABASE & CITATION ==================== -->
+    <!-- ==================== 04. CODE, DATABASE & CITATION ==================== -->
     <section id="release" aria-labelledby="release-title">
       <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">
-              <span class="section-number">06</span>
+              <span class="section-number">04</span>
               <span data-i18n="sec6.eyebrow">Open-Source Roadmap &amp; Citation</span>
             </p>
             <h2 id="release-title" data-i18n="sec6.title">CODE and DATABASE will be publicly released upon paper acceptance.</h2>
