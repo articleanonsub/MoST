@@ -627,6 +627,20 @@ section h2 {
   gap: 22px;
 }
 
+.figure-pair-cdf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.83fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.figure-pair-obrc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
 .card {
   background: #ffffff;
   border: 1px solid var(--line);
@@ -679,6 +693,8 @@ section h2 {
   padding: 18px;
   box-shadow: var(--shadow);
   margin: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .figure-card img {
@@ -689,7 +705,9 @@ section h2 {
 }
 
 .figure-card figcaption {
-  margin-top: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  text-align: center;
   font-size: 0.84rem;
   line-height: 1.6;
   color: var(--muted);
@@ -746,7 +764,9 @@ section h2 {
     border-right: 0;
   }
   .card-grid-3,
-  .card-grid-2 {
+  .card-grid-2,
+  .figure-pair-cdf,
+  .figure-pair-obrc {
     grid-template-columns: minmax(0, 1fr);
   }
 }
