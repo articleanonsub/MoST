@@ -16,7 +16,7 @@
 | **Test Trajectories** | **300** non-overlapping real trajectories |
 | **Total Frames & Distance** | **71,835 frames** · **15.92 km** cumulative driving distance |
 | **Sensor Setup** | Ackermann wheeled platform with ZED 2i (left monocular stream only during online localization), rigid mount height $h_0 \approx 1.48\,\text{m}$ |
-| **Online Stream Spec** | $5\,\text{Hz}$ monocular RGB, $960 \times 540$ resolution (no depth, LiDAR, IMU, or wheel odometry used online) |
+| **Online Stream Spec** | Monocular RGB image sequence (no depth, LiDAR, IMU, or wheel odometry used online) |
 | **Visual & Structural Challenges** | Severe lighting alternation, low-light motion blur, specular floor reflections, parked/moving vehicle occlusions, periodic pillar grids, symmetric parallel aisles |
 | **2D OSM Vector Map** | **0.96 MB** lightweight vector asset: **658** pillars, **201** zebra crossings, **239** directional arrows (7 classes), **89** road centerlines |
 | **Reference Ground Truth** | Independently generated via high-precision offline LiDAR-inertial SLAM and surveying reference pipeline |

@@ -30,7 +30,7 @@ CODE/
 │   │   ├── gp_mpp_relocalizer.py    # GP-MPP marginal likelihood, Brownian + Turn-Hinge kernel, 2-step GP-EM
 │   │   └── obrc_stopping.py         # Dual-branch early/terminal locking & projected dual budget update
 │   ├── pipeline/
-│   │   └── most_pipeline.py         # End-to-end streaming 5 Hz monocular localization runner
+│   │   └── most_pipeline.py         # End-to-end streaming monocular localization runner
 │   └── evaluation/                  # 300-trajectory benchmark evaluator, ablations & height-stress test
 └── requirements.txt
 ```
@@ -42,7 +42,7 @@ CODE/
 | Resource Item | Specification / Measured Usage |
 | :--- | :--- |
 | **Evaluated Edge Platform** | NVIDIA GTX 1660 (6 GB) · Intel Core i9-12900K · 32 GB RAM |
-| **Input Stream** | 5 Hz monocular RGB ($960 \times 540$), known intrinsics $\mathbf{K}$, 2D OSM vector map |
+| **Input Stream** | Monocular RGB image sequence, known intrinsics $\mathbf{K}$, 2D OSM vector map |
 | **Throughput / Latency** | **13.95 FPS** ($71.7\,\text{ms}$ average end-to-end latency per frame) |
 | **Compute Utilization** | **12.0% CPU** · **6.0% GPU** · **0.25 GB peak VRAM** |
 | **Model & Map Footprint** | **39.27 MB** frozen perception weights + **0.96 MB** 2D OSM vector map |

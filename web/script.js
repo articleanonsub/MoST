@@ -74,7 +74,7 @@
             <p>详情请查看仓库中的 <code>DATASET/README.md</code>。</p>
             <ul>
               <li><strong>场地规模：</strong>约 68,000 m²（298.4 × 244.2 m）、1,397 个车位、A/B/C/D 四分区大型地下车库</li>
-              <li><strong>测试轨迹：</strong>300 条无重复实采轨迹，累计 71,835 帧、总里程 15.92 km（5 Hz、960×540 单目流）</li>
+              <li><strong>测试轨迹：</strong>300 条无重复实采轨迹，累计 71,835 帧、总里程 15.92 km（单目图像流）</li>
               <li><strong>矢量先验：</strong>0.96 MB 二维 OSM 矢量底图（658 根立柱、201 处斑马线、239 枚七类有向箭头、89 条道路中心线）</li>
             </ul>
           `
@@ -82,7 +82,7 @@
             <p>See <code>DATASET/README.md</code> in the repository for full details.</p>
             <ul>
               <li><strong>Facility:</strong> ~68,000 m² (298.4 × 244.2 m), 1,397 parking stalls across 4 zones (A, B, C, D)</li>
-              <li><strong>Trajectories:</strong> 300 non-overlapping real trajectories, 71,835 frames, 15.92 km (5 Hz 960×540 monocular stream)</li>
+              <li><strong>Trajectories:</strong> 300 non-overlapping real trajectories, 71,835 frames, 15.92 km (monocular image stream)</li>
               <li><strong>2D OSM Prior:</strong> 0.96 MB vector blueprint (658 pillars, 201 zebra crossings, 239 directional arrows, 89 road centerlines)</li>
             </ul>
           `;
@@ -232,6 +232,7 @@
 
     applyLanguage("en");
     setupRepoLinksAndModal();
+    setupBenchmarkFilter();
     setupLightbox();
     setupBibtexCopy();
     setupScrollSpy();
