@@ -3,132 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172044">
+  <meta name="theme-color" content="#FBFBFD">
   <meta name="description" content="MoST: Zero-Shot Monocular Semantic Topological Localization in Underground Parking Lots — visual-database-free monocular streaming global initialization with GP-MPP and OBRC.">
   <title>MoST — Zero-Shot Monocular Semantic Topological Localization</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="presentation.css?v=4">
-  <script src="site-config.js?v=4" defer></script>
-  <script src="i18n.js?v=4" defer></script>
-  <script src="demo-player.js?v=4" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=glass5">
+  <link rel="stylesheet" href="presentation.css?v=glass5">
+  <script src="site-config.js?v=glass5" defer></script>
+  <script src="i18n.js?v=glass5" defer></script>
+  <script src="demo-player.js?v=glass5" defer></script>
+  <script src="script.js?v=glass5" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- ==================== HERO ==================== -->
-  <header class="hero">
-    <div class="container hero-inner">
-      <div class="hero-masthead">
-        <a class="masthead-brand" href="#top" aria-label="MoST home">
-          <span class="brand-symbol">Mo<span>ST</span></span>
-          <span data-i18n="nav.masthead_tag">Monocular Semantic Topological Localization</span>
-        </a>
-        <div class="masthead-actions">
-          <a class="masthead-link js-code-link" href="#release-code">
-            <span data-i18n="nav.code_link">CODE</span><span aria-hidden="true">↗</span>
-          </a>
-          <a class="masthead-link js-db-link" href="#release-dataset">
-            <span data-i18n="nav.db_link">DATASET</span><span aria-hidden="true">↗</span>
-          </a>
-          <div class="lang-switch" role="group" aria-label="Language switch">
-            <button type="button" class="lang-btn active" data-lang="en">EN</button>
-            <button type="button" class="lang-btn" data-lang="zh">中文</button>
-          </div>
-        </div>
-      </div>
+  <!-- ==================== SINGLE APPLE FROSTED NAVBAR ==================== -->
+  <nav class="apple-nav" aria-label="Primary navigation">
+    <div class="container-wide apple-nav-inner">
+      <a class="nav-brand" href="#top" aria-label="MoST home">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span>MoST</span>
+      </a>
 
-      <div class="hero-layout">
-        <div class="hero-copy">
-          <p class="kicker">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.kicker">Visual-Database-Free Monocular Streaming Global Initialization</span>
-          </p>
-          <h1>Mo<span>ST</span></h1>
-          <p class="paper-title" data-i18n="hero.paper_title">
-            Zero-Shot Monocular Semantic Topological Localization in Underground Parking Lots
-          </p>
-          <p class="subtitle" data-i18n="hero.subtitle">
-            Only a monocular camera stream, known intrinsics K, and a 0.96 MB 2D OSM vector map. MoST extracts scale-free semantic topology, marginalizes non-rigid monocular VO drift under unknown camera height via GP-MPP, and locks trajectories online with Bayes-risk control.
-          </p>
-
-          <div class="btn-row">
-            <a class="btn primary" href="#demo">
-              <svg aria-hidden="true" viewBox="0 0 20 20"><polygon points="6,4 16,10 6,16"/></svg>
-              <span data-i18n="hero.btn_demo">Explore Live Localization</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a class="btn js-code-link" href="#release-code">
-              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 5-5 5 5 5m6-10 5 5-5 5m-2-12-2 14"/></svg>
-              <span data-i18n="hero.btn_code">CODE</span>
-            </a>
-            <a class="btn js-db-link" href="#release-dataset">
-              <svg aria-hidden="true" viewBox="0 0 20 20"><ellipse cx="10" cy="4.5" rx="6" ry="2.5"/><path d="M4 4.5v11c0 3.2 12 3.2 12 0v-11M4 10c0 3.2 12 3.2 12 0"/></svg>
-              <span data-i18n="hero.btn_db">DATASET</span>
-            </a>
-          </div>
-        </div>
-
-        <figure class="hero-showcase">
-          <div class="hero-showcase-head">
-            <span data-i18n="hero.showcase_label">System Overview · 4-Stage Streaming Framework</span>
-            <span class="hero-showcase-pill" data-i18n="hero.showcase_pill">Click to zoom</span>
-          </div>
-          <div class="hero-showcase-img">
-            <img
-              src="assets/figs/most_pipeline_arch_v2.png"
-              alt="MoST 4-stage monocular semantic topological localization pipeline"
-              class="js-lightbox-img"
-              data-caption="MoST: Scale-free local semantic topology → GP-MPP drift marginalization → Multi-hypothesis GP-EM → OBRC online locking."
-            >
-          </div>
-          <div class="hero-showcase-foot">
-            <div class="hero-mini-stat">
-              <strong data-i18n="hero.mini_1_val">0.96 MB</strong>
-              <span data-i18n="hero.mini_1_lbl">2D OSM Vector Prior</span>
-            </div>
-            <div class="hero-mini-stat">
-              <strong data-i18n="hero.mini_2_val">46.8 m</strong>
-              <span data-i18n="hero.mini_2_lbl">Median Lock Distance</span>
-            </div>
-            <div class="hero-mini-stat">
-              <strong data-i18n="hero.mini_3_val">0.25 GB</strong>
-              <span data-i18n="hero.mini_3_lbl">Peak GPU VRAM</span>
-            </div>
-          </div>
-        </figure>
-      </div>
-
-      <div class="metrics" aria-label="Headline benchmark metrics">
-        <div class="metric">
-          <strong>80.0<span>%</span></strong>
-          <span data-i18n="kpi.1_title">Gated Recall</span>
-          <small data-i18n="kpi.1_sub">Highest among all visual-DB-free methods on 300 real trajectories (ATE ≤ 5 m, Δψ ≤ 15°)</small>
-        </div>
-        <div class="metric">
-          <strong>89.2<span>%</span> · 9.7<span>%</span></strong>
-          <span data-i18n="kpi.2_title">Precision · False-Lock Rate</span>
-          <small data-i18n="kpi.2_sub">Online Bayes-Risk Control (OBRC) balances lock efficiency and false-lock safety</small>
-        </div>
-        <div class="metric">
-          <strong>1.25<span> m</span> · 1.69<span>°</span></strong>
-          <span data-i18n="kpi.3_title">All-300 Median Error</span>
-          <small data-i18n="kpi.3_sub">Unified 300-trajectory terminal position &amp; heading median (unconverged = ∞)</small>
-        </div>
-        <div class="metric">
-          <strong>13.95<span> FPS</span> · 6.0<span>% GPU</span></strong>
-          <span data-i18n="kpi.4_title">Edge Runtime Footprint</span>
-          <small data-i18n="kpi.4_sub">71.7 ms/frame real-time on GTX 1660 (12.0% CPU, 39.27 MB frozen weights)</small>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== STICKY NAV ==================== -->
-  <nav class="site-nav" aria-label="Page navigation">
-    <div class="container nav-inner">
-      <a class="nav-brand" href="#top">Mo<span>ST</span></a>
       <div class="nav-links">
         <a href="#demo" data-i18n="nav.demo">Live Demo</a>
         <a href="#overview" data-i18n="nav.overview">Platform</a>
@@ -136,41 +32,122 @@
         <a href="#ablation" data-i18n="nav.ablation">Ablation &amp; Figures</a>
         <a href="#release" data-i18n="nav.release">Code &amp; Dataset</a>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language switch">
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+
+      <div class="nav-right">
+        <a class="nav-ext-link js-code-link" href="#release-code" data-i18n="nav.code_link">CODE</a>
+        <a class="nav-ext-link js-db-link" href="#release-dataset" data-i18n="nav.db_link">DATASET</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
       </div>
     </div>
   </nav>
 
-  <main id="main">
-    <!-- ==================== 01. INTERACTIVE LOCALIZATION STUDIO ==================== -->
-    <section id="demo" class="band-soft" aria-labelledby="demo-title">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">
-              <span class="section-number">01</span>
-              <span data-i18n="sec1.eyebrow">Interactive Localization Studio · Real Underground Parking Sequences</span>
-            </p>
-            <h2 id="demo-title" data-i18n="sec1.title">Watch monocular input become locked global pose on OSM.</h2>
-            <p class="lead" data-i18n="sec1.lead">
-              Play or scrub through three real benchmark trajectories from Figure 3 of the paper. The left panel streams synchronized monocular frames and real-time PP-LiteSeg + BEVArrowNet semantic perception; the lower panels track incremental scale-free local topology and OBRC corridor posterior; the right canvas renders live GP-MPP non-rigid localization on the exact 2D OSM blueprint.
-            </p>
+  <!-- ==================== MONUMENTAL CENTERED APPLE HERO ==================== -->
+  <header class="apple-hero">
+    <div class="container">
+      <p class="hero-eyebrow" data-i18n="hero.kicker">Visual-Database-Free Monocular Streaming Global Initialization</p>
+      <h1>MoST</h1>
+      <p class="paper-title" data-i18n="hero.paper_title">
+        Zero-Shot Monocular Semantic Topological Localization in Underground Parking Lots
+      </p>
+      <p class="subtitle" data-i18n="hero.subtitle">
+        Only a monocular camera stream, known intrinsics K, and a 0.96 MB 2D OSM vector map. MoST extracts scale-free semantic topology, marginalizes non-rigid monocular VO drift under unknown camera height via GP-MPP, and locks trajectories online with Bayes-risk control.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn primary" href="#demo">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><polygon points="6,4 16,10 6,16" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="hero.btn_demo">Explore Live Localization</span>
+        </a>
+        <a class="btn js-code-link" href="#release-code">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 5-5 5 5 5m6-10 5 5-5 5m-2-12-2 14"/></svg>
+          <span data-i18n="hero.btn_code">CODE</span>
+        </a>
+        <a class="btn js-db-link" href="#release-dataset">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><ellipse cx="10" cy="4.5" rx="6" ry="2.5"/><path d="M4 4.5v11c0 3.2 12 3.2 12 0v-11M4 10c0 3.2 12 3.2 12 0"/></svg>
+          <span data-i18n="hero.btn_db">DATASET</span>
+        </a>
+      </div>
+
+      <!-- 4-Column Bento Headline KPIs -->
+      <div class="bento-metrics" aria-label="Headline benchmark metrics">
+        <div class="bento-kpi">
+          <strong>80.0<span>%</span></strong>
+          <span data-i18n="kpi.1_title">Gated Recall</span>
+          <small data-i18n="kpi.1_sub">Highest among all visual-DB-free methods on 300 real trajectories (ATE ≤ 5 m, Δψ ≤ 15°)</small>
+        </div>
+        <div class="bento-kpi">
+          <strong>89.2<span>%</span> · 9.7<span>%</span></strong>
+          <span data-i18n="kpi.2_title">Precision · False-Lock Rate</span>
+          <small data-i18n="kpi.2_sub">Online Bayes-Risk Control (OBRC) balances lock efficiency and false-lock safety</small>
+        </div>
+        <div class="bento-kpi">
+          <strong>1.25<span> m</span> · 1.69<span>°</span></strong>
+          <span data-i18n="kpi.3_title">All-300 Median Error</span>
+          <small data-i18n="kpi.3_sub">Unified 300-trajectory terminal position &amp; heading median (unconverged = ∞)</small>
+        </div>
+        <div class="bento-kpi">
+          <strong>13.95<span> FPS</span> · 6.0<span>% GPU</span></strong>
+          <span data-i18n="kpi.4_title">Edge Runtime Footprint</span>
+          <small data-i18n="kpi.4_sub">71.7 ms/frame real-time on GTX 1660 (12.0% CPU, 39.27 MB frozen weights)</small>
+        </div>
+      </div>
+
+      <!-- Hero System Architecture Gallery Frame -->
+      <figure class="hero-gallery-card">
+        <div class="hero-gallery-head">
+          <span class="hero-gallery-label" data-i18n="hero.showcase_label">System Overview · 4-Stage Streaming Framework</span>
+          <span class="hero-gallery-pill" data-i18n="hero.showcase_pill">Click to zoom</span>
+        </div>
+        <div class="hero-gallery-img">
+          <img
+            src="assets/figs/most_pipeline_arch_v2.png"
+            alt="MoST 4-stage monocular semantic topological localization pipeline"
+            class="js-lightbox-img"
+            data-caption="MoST: Scale-free local semantic topology → GP-MPP drift marginalization → Multi-hypothesis GP-EM → OBRC online locking."
+          >
+        </div>
+        <div class="hero-gallery-specs">
+          <div class="hero-spec-item">
+            <strong data-i18n="hero.mini_1_val">0.96 MB</strong>
+            <span data-i18n="hero.mini_1_lbl">2D OSM Vector Prior</span>
           </div>
+          <div class="hero-spec-item">
+            <strong data-i18n="hero.mini_2_val">46.8 m</strong>
+            <span data-i18n="hero.mini_2_lbl">Median Lock Distance</span>
+          </div>
+          <div class="hero-spec-item">
+            <strong data-i18n="hero.mini_3_val">0.25 GB</strong>
+            <span data-i18n="hero.mini_3_lbl">Peak GPU VRAM</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== 01. LIGHT LIQUID GLASS LOCALIZATION STUDIO ==================== -->
+    <section id="demo" class="band-mist" aria-labelledby="demo-title">
+      <div class="container-wide">
+        <div class="section-header-center">
+          <p class="eyebrow" data-i18n="sec1.eyebrow">Interactive Localization Studio · Real Underground Parking Sequences</p>
+          <h2 id="demo-title" data-i18n="sec1.title">Watch monocular input become locked global pose on OSM.</h2>
+          <p class="lead" data-i18n="sec1.lead">
+            Play or scrub through three real benchmark trajectories from Figure 3 of the paper. The left panel streams synchronized monocular frames and real-time PP-LiteSeg + BEVArrowNet semantic perception; the lower panels track incremental scale-free local topology and OBRC corridor posterior; the right canvas renders live GP-MPP non-rigid localization on the exact 2D OSM blueprint.
+          </p>
         </div>
 
         <div class="studio-shell" id="localization-studio">
-          <!-- Scenario Switcher Tabs (populated dynamically from localization_demos.json) -->
           <div class="studio-tabs" id="scenario-tabs" role="tablist" aria-label="Trajectory scenarios"></div>
 
           <div class="studio-grid">
-            <!-- LEFT COLUMN: Video + Pipeline Controls + Local Topology + OBRC -->
+            <!-- LEFT COLUMN -->
             <div class="studio-col">
               <div class="studio-panel">
                 <div class="panel-head">
                   <span class="panel-title">
-                    <span class="panel-dot"></span>
                     <span data-i18n="studio.input_title">Monocular Stream &amp; Semantic Perception</span>
                   </span>
                   <div class="view-mode-group" role="group" aria-label="Video view mode">
@@ -219,15 +196,13 @@
                 </div>
               </div>
 
-              <!-- Sub-panels: Local Scale-Free Topology + OBRC Monitor -->
               <div class="studio-subgrid">
                 <div class="studio-panel">
                   <div class="panel-head">
                     <span class="panel-title">
-                      <span class="panel-dot violet"></span>
                       <span data-i18n="studio.local_topo_title">Scale-Free Local Semantic Topology</span>
                     </span>
-                    <span style="font-size:0.68rem;color:#93b8b8;" id="local-lm-badge">0 landmarks</span>
+                    <span class="panel-meta" id="local-lm-badge">0 landmarks</span>
                   </div>
                   <div class="mini-canvas-wrap">
                     <canvas id="local-topo-canvas"></canvas>
@@ -237,10 +212,9 @@
                 <div class="studio-panel">
                   <div class="panel-head">
                     <span class="panel-title">
-                      <span class="panel-dot amber"></span>
                       <span data-i18n="studio.obrc_title">OBRC Posterior &amp; Camera Height</span>
                     </span>
-                    <span style="font-size:0.68rem;color:#93b8b8;" id="batch-badge">Batch 1/4</span>
+                    <span class="panel-meta" id="batch-badge">Batch 1/4</span>
                   </div>
                   <div class="mini-canvas-wrap" style="height:132px;">
                     <canvas id="obrc-canvas"></canvas>
@@ -263,12 +237,11 @@
               </div>
             </div>
 
-            <!-- RIGHT COLUMN: Live Interactive OSM Map Canvas -->
+            <!-- RIGHT COLUMN: OSM MAP -->
             <div class="studio-col">
               <div class="studio-panel osm-panel">
                 <div class="panel-head">
                   <span class="panel-title">
-                    <span class="panel-dot"></span>
                     <span data-i18n="studio.osm_title">Live Localization on 2D OSM Blueprint</span>
                   </span>
                   <span class="lock-badge" id="lock-badge" data-i18n="studio.status_accum">ACCUMULATING</span>
@@ -299,23 +272,23 @@
 
                 <div class="layer-toggles" id="layer-toggles" aria-label="OSM map layers">
                   <button type="button" class="layer-chip active" data-layer="vo">
-                    <span class="swatch" style="background:#2563eb;"></span>
+                    <span class="swatch" style="background:#d9534f;"></span>
                     <span data-i18n="studio.layer_vo">Rigid VO</span>
                   </button>
                   <button type="button" class="layer-chip active" data-layer="gt">
-                    <span class="swatch" style="background:#111827;border:1px solid #94a3b8;"></span>
+                    <span class="swatch" style="background:#1d1d1f;"></span>
                     <span data-i18n="studio.layer_gt">Ground Truth</span>
                   </button>
                   <button type="button" class="layer-chip active" data-layer="topo">
-                    <span class="swatch" style="background:#7c52b8;"></span>
+                    <span class="swatch" style="background:#5e5ce6;"></span>
                     <span data-i18n="studio.layer_topo">Matched Topology</span>
                   </button>
                   <button type="button" class="layer-chip active" data-layer="modes">
-                    <span class="swatch" style="background:#f59e0b;"></span>
+                    <span class="swatch" style="background:#94a3b8;"></span>
                     <span data-i18n="studio.layer_modes">Competing Modes</span>
                   </button>
                   <button type="button" class="layer-chip active" data-layer="warp">
-                    <span class="swatch" style="background:#dc2626;"></span>
+                    <span class="swatch" style="background:#c93b3b;"></span>
                     <span data-i18n="studio.layer_warp">GP Warp Arrows</span>
                   </button>
                 </div>
@@ -327,22 +300,17 @@
     </section>
 
     <!-- ==================== 02. OVERVIEW & PLATFORM ==================== -->
-    <section id="overview" aria-labelledby="overview-title">
+    <section id="overview" class="band-light-aura" aria-labelledby="overview-title">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">
-              <span class="section-number">02</span>
-              <span data-i18n="sec2.eyebrow">Problem &amp; Data Platform</span>
-            </p>
-            <h2 id="overview-title" data-i18n="sec2.title">Why underground parking breaks visual relocalization — and how MoST avoids visual maps.</h2>
-            <p class="lead" data-i18n="sec2.lead">
-              Without GNSS, automated valet parking (AVP) and indoor robots must cold-start from an unknown global pose. Underground garages combine severe photometric degradation, repetitive architectural symmetry, and uncalibrated monocular scale drift.
-            </p>
-          </div>
+        <div class="section-header-center">
+          <p class="eyebrow" data-i18n="sec2.eyebrow">Problem &amp; Data Platform</p>
+          <h2 id="overview-title" data-i18n="sec2.title">Why underground parking breaks visual relocalization — and how MoST avoids visual maps.</h2>
+          <p class="lead" data-i18n="sec2.lead">
+            Without GNSS, automated valet parking (AVP) and indoor robots must cold-start from an unknown global pose. Underground garages combine severe photometric degradation, repetitive architectural symmetry, and uncalibrated monocular scale drift.
+          </p>
         </div>
 
-        <div class="card-grid-3" style="margin-bottom:26px;">
+        <div class="card-grid-3" style="margin-bottom:24px;">
           <article class="card">
             <div class="card-icon">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></svg>
@@ -382,16 +350,11 @@
     </section>
 
     <!-- ==================== 03. QUANTITATIVE COMPARISON ==================== -->
-    <section id="comparison" class="band-soft" aria-labelledby="comparison-title">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">
-              <span class="section-number">03</span>
-              <span data-i18n="sec3.eyebrow">Quantitative Benchmark · 300 Real Trajectories</span>
-            </p>
-            <h2 id="comparison-title" data-i18n="sec3.title">Cross-Paradigm Comparison &amp; Edge Runtime</h2>
-          </div>
+    <section id="comparison" class="band-mist" aria-labelledby="comparison-title">
+      <div class="container-wide">
+        <div class="section-header-center">
+          <p class="eyebrow" data-i18n="sec3.eyebrow">Quantitative Benchmark · 300 Real Trajectories</p>
+          <h2 id="comparison-title" data-i18n="sec3.title">Cross-Paradigm Comparison &amp; Edge Runtime</h2>
         </div>
 
         <div class="filter-bar">
@@ -543,21 +506,16 @@
     </section>
 
     <!-- ==================== 04. ABLATION & ADDITIONAL RESULTS ==================== -->
-    <section id="ablation" aria-labelledby="ablation-title">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">
-              <span class="section-number">04</span>
-              <span data-i18n="sec4.eyebrow">Ablation Study &amp; Visual Results</span>
-            </p>
-            <h2 id="ablation-title" data-i18n="sec4.title">Component Ablation, OBRC Calibration &amp; Qualitative Results</h2>
-          </div>
+    <section id="ablation" class="band-light-aura" aria-labelledby="ablation-title">
+      <div class="container-wide">
+        <div class="section-header-center">
+          <p class="eyebrow" data-i18n="sec4.eyebrow">Ablation Study &amp; Visual Results</p>
+          <h2 id="ablation-title" data-i18n="sec4.title">Component Ablation, OBRC Calibration &amp; Qualitative Results</h2>
         </div>
 
-        <h3 style="margin:0 0 12px;font-size:1.02rem;color:var(--deep);" data-i18n="abl.title">
+        <p class="table-subheading" data-i18n="abl.title">
           Table 2 — Matched-Coverage Single-Component Ablation (~89.7% Lock Coverage, 300 Trajectories)
-        </h3>
+        </p>
         <div class="table-wrap" style="margin-bottom:24px;">
           <table class="data-table">
             <thead>
@@ -667,16 +625,11 @@
     </section>
 
     <!-- ==================== 05. CODE & DATASET ==================== -->
-    <section id="release" class="band-soft" aria-labelledby="release-title">
+    <section id="release" class="band-mist" aria-labelledby="release-title">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">
-              <span class="section-number">05</span>
-              <span data-i18n="sec6.eyebrow">Resources</span>
-            </p>
-            <h2 id="release-title" data-i18n="sec6.title">Code &amp; Dataset</h2>
-          </div>
+        <div class="section-header-center">
+          <p class="eyebrow" data-i18n="sec6.eyebrow">Resources</p>
+          <h2 id="release-title" data-i18n="sec6.title">Code &amp; Dataset</h2>
         </div>
 
         <div class="card-grid-2">
@@ -727,14 +680,14 @@
     </div>
   </footer>
 
-  <!-- Release README Preview Modal (for local preview before GitHub upload) -->
+  <!-- Release Overview Modal (for local preview) -->
   <div class="modal-backdrop" id="release-modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3 id="release-modal-title">Release Notice</h3>
+        <h3 id="release-modal-title">Resources</h3>
         <button type="button" class="modal-close" id="release-modal-close" aria-label="Close">×</button>
       </div>
-      <div id="release-modal-body" style="font-size:0.9rem;line-height:1.7;color:var(--ink);"></div>
+      <div id="release-modal-body" style="font-size:0.9rem;line-height:1.7;"></div>
     </div>
   </div>
 

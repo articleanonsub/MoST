@@ -1,7 +1,7 @@
 /**
  * Main UI controller for MoST Project Page:
  *   - Bilingual EN / ZH toggle
- *   - Smart GitHub CODE / DATABASE link resolver + local preview modal
+ *   - Smart GitHub CODE / DATASET link resolver + local preview modal
  *   - Image lightbox zoom & BibTeX copy
  *   - Sticky nav scrollspy
  */
@@ -225,6 +225,32 @@
     sections.forEach((s) => obs.observe(s));
   }
 
+  function setupScrollReveal() {
+    const targets = document.querySelectorAll(
+      "main .card, main .figure-card, main .table-wrap, main .release-card, main .studio-shell"
+    );
+    if (!targets.length) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
+    targets.forEach((el) => el.classList.add("reveal"));
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
+    );
+    targets.forEach((el) => obs.observe(el));
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
@@ -236,5 +262,6 @@
     setupLightbox();
     setupBibtexCopy();
     setupScrollSpy();
+    setupScrollReveal();
   });
 })();

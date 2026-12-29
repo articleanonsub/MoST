@@ -375,11 +375,11 @@
 
     drawLocalTopology(c, activeBatch, frac) {
       const { ctx, w, h } = this.setupHiDPI(this.els.localCanvas);
-      ctx.fillStyle = "#090e1f";
+      ctx.fillStyle = "#fafbfd";
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle indigo blueprint grid
-      ctx.strokeStyle = "rgba(165, 180, 252, 0.09)";
+      // Clean architectural light grid
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.055)";
       ctx.lineWidth = 1;
       for (let x = 20; x < w; x += 24) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
@@ -392,7 +392,6 @@
       const trajAll = fullTopo.traj;
       if (!trajAll || trajAll.length < 2) return;
 
-      // Compute fixed bounds over full local trajectory so scale doesn't jump
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       const allPts = trajAll.concat(fullTopo.lms.map((l) => [l.x, l.y]));
       for (const [x, y] of allPts) {
@@ -411,10 +410,10 @@
 
       const nShow = Math.max(2, Math.round(trajAll.length * Math.max(0.04, frac)));
 
-      // Draw topological edges among visible landmarks
+      // Topological edges (subtle cool slate)
       const lms = activeBatch.local_topo.lms;
       const visibleMask = lms.map((lm) => lm.t <= Math.max(0.15, frac + 0.08));
-      ctx.strokeStyle = "rgba(148, 197, 195, 0.32)";
+      ctx.strokeStyle = "rgba(100, 116, 139, 0.34)";
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       for (const [ei, ej] of activeBatch.local_topo.edges) {
@@ -426,9 +425,9 @@
       }
       ctx.setLineDash([]);
 
-      // Draw local normalized trajectory
-      ctx.strokeStyle = "#818cf8";
-      ctx.lineWidth = 2.2;
+      // Normalized local trajectory (Apple Optical Blue)
+      ctx.strokeStyle = "#0066cc";
+      ctx.lineWidth = 2.4;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.beginPath();
@@ -439,7 +438,7 @@
       }
       ctx.stroke();
 
-      // Current camera pose cone
+      // Current camera frustum cone (soft Apple Blue)
       const tip = trajAll[nShow - 1];
       const prev = trajAll[Math.max(0, nShow - 3)];
       const [tx, ty] = toPx(tip[0], tip[1]);
@@ -448,49 +447,51 @@
       ctx.save();
       ctx.translate(tx, ty);
       ctx.rotate(ang);
-      ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
+      ctx.fillStyle = "rgba(0, 102, 204, 0.14)";
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(22, -10);
       ctx.lineTo(22, 10);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = "#e0f2fe";
+      ctx.fillStyle = "#0066cc";
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+      ctx.arc(0, 0, 4, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
       ctx.restore();
 
-      // Landmarks
+      // Landmarks (Restrained Slate + Muted Iris)
       lms.forEach((lm, idx) => {
         if (!visibleMask[idx]) return;
         const [lx, ly] = toPx(lm.x, lm.y);
         if (lm.c === "pillar") {
-          ctx.fillStyle = "#14b8a6";
-          ctx.strokeStyle = "#ccfbf1";
-          ctx.lineWidth = 0.8;
+          ctx.fillStyle = "#475569";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1;
           ctx.fillRect(lx - 3.2, ly - 3.2, 6.4, 6.4);
           ctx.strokeRect(lx - 3.2, ly - 3.2, 6.4, 6.4);
         } else if (lm.c === "zebra") {
-          ctx.fillStyle = "#f59e0b";
+          ctx.fillStyle = "#64748b";
           ctx.beginPath();
-          ctx.moveTo(lx, ly - 4.5);
-          ctx.lineTo(lx + 4.5, ly + 3.5);
-          ctx.lineTo(lx - 4.5, ly + 3.5);
+          ctx.moveTo(lx, ly - 4.4);
+          ctx.lineTo(lx + 4.4, ly + 3.4);
+          ctx.lineTo(lx - 4.4, ly + 3.4);
           ctx.closePath();
           ctx.fill();
         } else {
-          // Directional arrow
-          ctx.fillStyle = "#c084fc";
-          ctx.strokeStyle = "#f5d0fe";
-          ctx.lineWidth = 1;
+          ctx.fillStyle = "#5e5ce6";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.arc(lx, ly, 4.2, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
           if (lm.h) {
-            ctx.strokeStyle = "#e879f9";
-            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = "#5e5ce6";
+            ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.moveTo(lx, ly);
             ctx.lineTo(lx + lm.h[0] * 11, ly - lm.h[1] * 11);
@@ -499,27 +500,25 @@
         }
       });
 
-      // Tiny legend top-right
-      ctx.font = "600 9.5px Segoe UI, sans-serif";
-      ctx.fillStyle = "rgba(180,218,216,0.78)";
+      ctx.font = "600 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = "#64748b";
       ctx.textAlign = "left";
       ctx.fillText("hc ≡ 1 (Scale-Free)", 8, 14);
     }
 
     drawObrcChart(c, curBatchIdx, isLockedNow) {
       const { ctx, w, h } = this.setupHiDPI(this.els.obrcCanvas);
-      ctx.fillStyle = "#090e1f";
+      ctx.fillStyle = "#fafbfd";
       ctx.fillRect(0, 0, w, h);
 
-      const padL = 32, padR = 14, padT = 18, padB = 22;
+      const padL = 32, padR = 14, padT = 22, padB = 22;
       const cw = w - padL - padR;
       const ch = h - padT - padB;
 
-      // Grid lines (0%, 50%, 100%)
-      ctx.strokeStyle = "rgba(165,180,252,0.13)";
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.08)";
       ctx.lineWidth = 1;
-      ctx.font = "600 9px Segoe UI, sans-serif";
-      ctx.fillStyle = "#8e9bc4";
+      ctx.font = "600 9px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = "#64748b";
       ctx.textAlign = "right";
       for (const v of [0, 0.5, 1.0]) {
         const y = padT + ch * (1 - v);
@@ -529,13 +528,13 @@
 
       // Early lock threshold line (1 - alpha_on = 0.95)
       const thrY = padT + ch * (1 - 0.95);
-      ctx.strokeStyle = "rgba(167, 139, 250, 0.80)";
+      ctx.strokeStyle = "rgba(20, 108, 56, 0.45)";
       ctx.setLineDash([4, 3]);
       ctx.beginPath(); ctx.moveTo(padL, thrY); ctx.lineTo(w - padR, thrY); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = "#ddd6fe";
-      ctx.textAlign = "right";
-      ctx.fillText("1 − α_on (95%)", w - padR, thrY - 4);
+      ctx.fillStyle = "#146c38";
+      ctx.textAlign = "left";
+      ctx.fillText("1 − α_on (95%)", padL + 4, thrY - 6);
 
       const n = c.batches.length;
       const barW = Math.min(34, (cw / n) * 0.52);
@@ -546,26 +545,27 @@
         const y = padT + ch - bh;
         const isPastOrCur = bi <= curBatchIdx;
 
-        let fill = "rgba(148, 163, 184, 0.22)";
+        let fill = "#e2e8f0";
         if (isPastOrCur) {
           fill = b.locked_here && isLockedNow
-            ? "#10b981"
+            ? "#146c38"
             : bi === curBatchIdx
-              ? "#818cf8"
-              : "rgba(129, 140, 248, 0.52)";
+              ? "#0066cc"
+              : "rgba(0, 102, 204, 0.48)";
         }
         ctx.fillStyle = fill;
         ctx.beginPath();
-        ctx.roundRect(cx - barW / 2, y, barW, bh, [4, 4, 0, 0]);
+        ctx.roundRect(cx - barW / 2, y, barW, bh, [5, 5, 0, 0]);
         ctx.fill();
 
         if (isPastOrCur) {
-          ctx.fillStyle = "#ecfdf9";
+          const insideBar = b.p1 >= 0.72 && bh >= 22;
+          ctx.fillStyle = insideBar ? "#ffffff" : "#12131a";
           ctx.textAlign = "center";
-          ctx.fillText(`${Math.round(b.p1 * 100)}%`, cx, Math.max(padT + 9, y - 4));
+          ctx.fillText(`${Math.round(b.p1 * 100)}%`, cx, insideBar ? y + 13 : y - 5);
         }
 
-        ctx.fillStyle = bi === curBatchIdx ? "#ffffff" : "#89aeaf";
+        ctx.fillStyle = bi === curBatchIdx ? "#12131a" : "#64748b";
         ctx.textAlign = "center";
         ctx.fillText(`B${bi + 1}`, cx, h - 6);
       });
@@ -610,16 +610,16 @@
         }
       };
 
-      // 1. OSM Architectural Blueprint layers (matching Fig 3 publication palette)
+      // 1. Calm Architectural OSM Blueprint (Restrained Cool Neutrals)
       const osm = c.osm;
-      drawPolys(osm.envelope, "#f8fafc", "#64748b", 1.1);
-      drawPolys(osm.zone_block, "#f1f5f9", "#cbd5e1", 0.6);
-      drawPolys(osm.struct_core, "#e2e8f0", "#94a3b8", 0.8);
-      drawPolys(osm.stall, "#ffffff", "#cbd5e1", 0.55);
-      drawPolys(osm.minor_line, null, "#cbd5e1", 0.5);
-      drawPolys(osm.pillar, "rgba(51, 65, 85, 0.78)", null, 0);
-      drawPolys(osm.zebra, "rgba(245, 158, 11, 0.45)", null, 0);
-      drawPolys(osm.arrow, "rgba(124, 82, 184, 0.45)", null, 0);
+      drawPolys(osm.envelope, "#f8fafc", "#94a3b8", 1.0);
+      drawPolys(osm.zone_block, "#f1f5f9", "#d8e0ea", 0.55);
+      drawPolys(osm.struct_core, "#e6ecf3", "#b4c0cf", 0.75);
+      drawPolys(osm.stall, "#ffffff", "#dde4ee", 0.5);
+      drawPolys(osm.minor_line, null, "#dde4ee", 0.45);
+      drawPolys(osm.pillar, "rgba(71, 85, 105, 0.55)", null, 0);
+      drawPolys(osm.zebra, "rgba(148, 163, 184, 0.34)", null, 0);
+      drawPolys(osm.arrow, "rgba(94, 92, 230, 0.24)", null, 0);
 
       // Compute current visible trajectory index synced to curFi
       const kfFis = c.kf_fis;
@@ -629,33 +629,33 @@
       }
       curIdx = Math.max(1, Math.min(c.post_r.length - 1, curIdx));
 
-      // 2. Competing Multi-Hypothesis Modes (amber pulsing rings that converge!)
+      // 2. Competing Multi-Hypothesis Modes (Calm Slate + Soft Apple Blue Primary)
       if (this.layers.modes && activeBatch.modes && activeBatch.modes.length) {
-        const pulse = 0.7 + 0.3 * Math.sin(performance.now() * 0.006);
+        const pulse = 0.75 + 0.25 * Math.sin(performance.now() * 0.005);
         activeBatch.modes.forEach((m, mi) => {
           if (m.x < x0 - 4 || m.x > x1 + 4 || m.y < y0 - 4 || m.y > y1 + 4) return;
           const [mx, my] = toPx(m.x, m.y);
-          const rad = 5 + m.w * 14 * pulse;
+          const rad = 5 + m.w * 13 * pulse;
           ctx.save();
           ctx.beginPath();
           ctx.arc(mx, my, rad, 0, Math.PI * 2);
           ctx.fillStyle = mi === 0
-            ? `rgba(16, 185, 129, ${0.14 + m.w * 0.16})`
-            : `rgba(245, 158, 11, ${0.14 + m.w * 0.32})`;
+            ? `rgba(0, 102, 204, ${0.12 + m.w * 0.14})`
+            : `rgba(100, 116, 139, ${0.10 + m.w * 0.20})`;
           ctx.fill();
-          ctx.lineWidth = mi === 0 ? 1.5 : 1.1;
-          ctx.strokeStyle = mi === 0 ? "rgba(5, 150, 105, 0.75)" : "rgba(217, 119, 6, 0.78)";
+          ctx.lineWidth = mi === 0 ? 1.5 : 1.0;
+          ctx.strokeStyle = mi === 0 ? "rgba(0, 102, 204, 0.65)" : "rgba(100, 116, 139, 0.45)";
           ctx.stroke();
           ctx.restore();
         });
       }
 
-      // 3. Matched Semantic Topology (landmarks & dashed edges)
+      // 3. Matched Semantic Topology (Slate Pillars + Muted Iris Arrows)
       if (this.layers.topo) {
         if (activeBatch.topo_edges && activeBatch.topo_edges.length) {
           ctx.save();
-          ctx.strokeStyle = "rgba(71, 85, 105, 0.72)";
-          ctx.lineWidth = 1.25;
+          ctx.strokeStyle = "rgba(100, 116, 139, 0.55)";
+          ctx.lineWidth = 1.15;
           ctx.setLineDash([4, 3]);
           for (const [p1, p2] of activeBatch.topo_edges) {
             const [ax, ay] = toPx(p1[0], p1[1]);
@@ -668,17 +668,17 @@
           for (const [gx, gy, coarse] of activeBatch.matched_pts) {
             const [px, py] = toPx(gx, gy);
             if (coarse === "pillar") {
-              ctx.fillStyle = "#1f2937";
+              ctx.fillStyle = "#475569";
               ctx.strokeStyle = "#ffffff";
               ctx.lineWidth = 1;
-              ctx.fillRect(px - 3.8, py - 3.8, 7.6, 7.6);
-              ctx.strokeRect(px - 3.8, py - 3.8, 7.6, 7.6);
+              ctx.fillRect(px - 3.6, py - 3.6, 7.2, 7.2);
+              ctx.strokeRect(px - 3.6, py - 3.6, 7.2, 7.2);
             } else {
-              ctx.fillStyle = "#7c52b8";
+              ctx.fillStyle = "#5e5ce6";
               ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 1.1;
+              ctx.lineWidth = 1.2;
               ctx.beginPath();
-              ctx.arc(px, py, 4.8, 0, Math.PI * 2);
+              ctx.arc(px, py, 4.6, 0, Math.PI * 2);
               ctx.fill();
               ctx.stroke();
             }
@@ -686,12 +686,12 @@
         }
       }
 
-      // 4. Rigid Sim(2) VO trajectory (cobalt blue dotted)
+      // 4. Rigid Sim(2) VO Drift Trajectory (Muted Editorial Coral Dotted)
       if (this.layers.vo && c.rigid_r.length > 1) {
         ctx.save();
-        ctx.strokeStyle = "#2563eb";
-        ctx.lineWidth = 2.2;
-        ctx.setLineDash([2.5, 4.5]);
+        ctx.strokeStyle = "rgba(217, 83, 79, 0.85)";
+        ctx.lineWidth = 2.1;
+        ctx.setLineDash([3, 4.5]);
         ctx.lineCap = "round";
         ctx.beginPath();
         for (let i = 0; i <= curIdx; i++) {
@@ -703,36 +703,37 @@
         ctx.restore();
       }
 
-      // 5. GP-MPP Non-Rigid Posterior Trajectory (Green -> Yellow -> Red gradient)
+      // 5. MoST GP-MPP Posterior Trajectory (Clean Apple Optical Blue Solid Curve)
       const nPost = c.post_r.length;
+      ctx.save();
+      ctx.strokeStyle = "#0066cc";
       ctx.lineWidth = 3.2;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      for (let i = 0; i < curIdx; i++) {
-        const [xA, yA] = toPx(c.post_r[i][0], c.post_r[i][1]);
-        const [xB, yB] = toPx(c.post_r[i + 1][0], c.post_r[i + 1][1]);
-        ctx.strokeStyle = gradColor(i / Math.max(nPost - 1, 1));
-        ctx.beginPath();
-        ctx.moveTo(xA, yA);
-        ctx.lineTo(xB, yB);
-        ctx.stroke();
-      }
-
-      // Start marker (green dot)
-      const [sx0, sy0] = toPx(c.post_r[0][0], c.post_r[0][1]);
-      ctx.fillStyle = "#16a34a";
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(sx0, sy0, 5.2, 0, Math.PI * 2);
+      for (let i = 0; i <= curIdx; i++) {
+        const [px, py] = toPx(c.post_r[i][0], c.post_r[i][1]);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Start marker (clean Apple Blue ring)
+      const [sx0, sy0] = toPx(c.post_r[0][0], c.post_r[0][1]);
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#0066cc";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(sx0, sy0, 4.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // 6. Ground Truth trajectory (crisp black dashed)
+      // 6. Ground Truth Trajectory (Crisp Graphite Dashed)
       if (this.layers.gt && c.gt_r.length > 1) {
         ctx.save();
-        ctx.strokeStyle = "rgba(17, 24, 39, 0.88)";
-        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = "rgba(29, 29, 31, 0.82)";
+        ctx.lineWidth = 1.7;
         ctx.setLineDash([5, 3.5]);
         ctx.beginPath();
         for (let i = 0; i <= curIdx; i++) {
@@ -744,7 +745,7 @@
         ctx.restore();
       }
 
-      // 7. Crimson GP Warp Pull Arrows (VO -> GP-MPP where drift > 1.1 m)
+      // 7. Muted Coral GP Warp Pull Arrows (VO -> MoST where drift > 1.15 m)
       if (this.layers.warp && this.layers.vo) {
         const fracs = [0.62, 0.78, 0.94];
         for (const f of fracs) {
@@ -755,7 +756,7 @@
           if (Math.hypot(dx, dy) > 1.15) {
             const [vx, vy] = toPx(c.rigid_r[ki][0], c.rigid_r[ki][1]);
             const [px, py] = toPx(c.post_r[ki][0], c.post_r[ki][1]);
-            this.drawArrow(ctx, vx, vy, px, py, "#dc2626", 1.8);
+            this.drawArrow(ctx, vx, vy, px, py, "#c93b3b", 1.7);
           }
         }
       }
@@ -768,15 +769,15 @@
           ctx.translate(px, py);
           ctx.rotate(Math.PI / 4);
           ctx.fillStyle = "#ffffff";
-          ctx.strokeStyle = "#111827";
+          ctx.strokeStyle = "#1d1d1f";
           ctx.lineWidth = 1.5;
-          ctx.fillRect(-4.5, -4.5, 9, 9);
-          ctx.strokeRect(-4.5, -4.5, 9, 9);
+          ctx.fillRect(-4.3, -4.3, 8.6, 8.6);
+          ctx.strokeRect(-4.3, -4.3, 8.6, 8.6);
           ctx.restore();
         }
       }
 
-      // 9. Live Vehicle Heading Arrow at current position
+      // 9. Live Vehicle Heading Arrow (Apple Optical Blue)
       const tip = c.post_r[curIdx];
       const prev = c.post_r[Math.max(0, curIdx - 3)];
       const [vx, vy] = toPx(tip[0], tip[1]);
@@ -785,7 +786,7 @@
       ctx.save();
       ctx.translate(vx, vy);
       ctx.rotate(headAng);
-      ctx.fillStyle = isLockedNow ? "#059669" : "#dc2626";
+      ctx.fillStyle = "#0066cc";
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -803,40 +804,40 @@
       const sbX2 = w - 16;
       const sbX1 = sbX2 - sbPx;
       const sbY = h - 18;
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
       ctx.fillRect(sbX1 - 8, sbY - 17, sbPx + 16, 25);
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#1d1d1f";
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(sbX1, sbY); ctx.lineTo(sbX2, sbY);
       ctx.moveTo(sbX1, sbY - 4); ctx.lineTo(sbX1, sbY + 4);
       ctx.moveTo(sbX2, sbY - 4); ctx.lineTo(sbX2, sbY + 4);
       ctx.stroke();
-      ctx.fillStyle = "#1e293b";
-      ctx.font = "700 10px Segoe UI, sans-serif";
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = "600 10px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("10 m", 0.5 * (sbX1 + sbX2), sbY - 5);
 
-      // 11. Compact Floating Legend (bottom-left)
+      // 11. Compact Floating Legend (bottom-left — 2-Tone + Graphite)
       const legItems = [
-        { col: "#16a34a", lbl: "MoST GP-MPP" },
-        { col: "#2563eb", lbl: "Rigid VO" },
-        { col: "#111827", lbl: "GT" },
+        { col: "#0066cc", lbl: "MoST GP-MPP" },
+        { col: "#d9534f", lbl: "Rigid VO" },
+        { col: "#1d1d1f", lbl: "GT" },
       ];
-      ctx.fillStyle = "rgba(255,255,255,0.92)";
-      ctx.strokeStyle = "#cbd5e1";
+      ctx.fillStyle = "rgba(255,255,255,0.94)";
+      ctx.strokeStyle = "rgba(18, 19, 26, 0.12)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(10, h - 34, 214, 24, 6);
+      ctx.roundRect(10, h - 34, 214, 24, 8);
       ctx.fill();
       ctx.stroke();
       let lx = 18;
-      ctx.font = "650 10px Segoe UI, sans-serif";
+      ctx.font = "600 10px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "left";
       for (const it of legItems) {
         ctx.fillStyle = it.col;
         ctx.fillRect(lx, h - 25, 11, 3.2);
-        ctx.fillStyle = "#1e293b";
+        ctx.fillStyle = "#1d1d1f";
         ctx.fillText(it.lbl, lx + 15, h - 19);
         lx += it.lbl === "MoST GP-MPP" ? 90 : it.lbl === "Rigid VO" ? 66 : 36;
       }
