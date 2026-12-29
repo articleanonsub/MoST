@@ -109,7 +109,10 @@
         this.renderFrame();
       });
 
-      window.addEventListener("resize", () => this.renderFrame());
+      window.addEventListener("resize", () => {
+        this.layoutBatchMarkers();
+        this.renderFrame();
+      });
     }
 
     bindEvents() {
@@ -214,21 +217,74 @@
       const c = this.currentCase();
       if (!c) return;
       const nFr = Math.max(c.video.n_frames - 1, 1);
-      this.els.batchMarkers.innerHTML = "";
+      const container = this.els.batchMarkers;
+      container.innerHTML = "";
+      this.batchMarkerItems = [];
+
       c.batches.forEach((b, bi) => {
-        const pct = Math.min(97, Math.max(4, (b.end_fi / nFr) * 100));
+        const frac = Math.min(1, Math.max(0, b.end_fi / nFr));
+
+        const tick = document.createElement("span");
+        tick.className = "batch-tick" + (b.locked_here ? " locked" : "");
+        container.appendChild(tick);
+
         const el = document.createElement("span");
         el.className = "batch-marker" + (b.locked_here ? " locked" : "");
-        el.style.left = `${pct}%`;
         el.textContent = b.locked_here ? `B${bi + 1}·LOCK` : `B${bi + 1}`;
         el.title = `Jump to Batch ${bi + 1} (frame ${b.end_fi})`;
+        el.addEventListener("mouseenter", () => tick.classList.add("is-hovered"));
+        el.addEventListener("mouseleave", () => tick.classList.remove("is-hovered"));
         el.addEventListener("click", () => {
           const v = this.els.video;
           const dur = v.duration && isFinite(v.duration) ? v.duration : c.video.duration_s;
-          v.currentTime = (b.end_fi / nFr) * dur;
+          v.currentTime = frac * dur;
           this.renderFrame();
         });
-        this.els.batchMarkers.appendChild(el);
+        container.appendChild(el);
+
+        this.batchMarkerItems.push({ frac, tick, el });
+      });
+
+      this.layoutBatchMarkers();
+    }
+
+    layoutBatchMarkers() {
+      const container = this.els.batchMarkers;
+      const items = this.batchMarkerItems;
+      if (!container || !items || !items.length) return;
+
+      const W = container.clientWidth;
+      if (W <= 0) {
+        requestAnimationFrame(() => this.layoutBatchMarkers());
+        return;
+      }
+
+      const thumbPad = 7;
+      const usableW = Math.max(W - thumbPad * 2, 1);
+      const gap = 6;
+
+      const widths = items.map((item) => Math.ceil(item.el.getBoundingClientRect().width || item.el.offsetWidth || 24));
+      const tickXs = items.map((item) => thumbPad + item.frac * usableW);
+      const lefts = tickXs.map((tx, i) => tx - widths[i] / 2);
+
+      // Pack right-to-left so tightly spaced labels (e.g., B3 & B4·LOCK) never overlap or clip past the right edge
+      const last = items.length - 1;
+      lefts[last] = Math.min(lefts[last], W - widths[last]);
+      for (let i = last - 1; i >= 0; i--) {
+        const maxLeft = lefts[i + 1] - gap - widths[i];
+        if (lefts[i] > maxLeft) lefts[i] = maxLeft;
+      }
+
+      // Clamp left-to-right so nothing overflows past the left edge on very narrow viewports
+      if (lefts[0] < 0) lefts[0] = 0;
+      for (let i = 1; i <= last; i++) {
+        const minLeft = lefts[i - 1] + widths[i - 1] + gap;
+        if (lefts[i] < minLeft) lefts[i] = minLeft;
+      }
+
+      items.forEach((item, i) => {
+        item.tick.style.left = `${tickXs[i].toFixed(1)}px`;
+        item.el.style.left = `${lefts[i].toFixed(1)}px`;
       });
     }
 

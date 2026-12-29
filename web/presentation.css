@@ -244,19 +244,46 @@
 
 .batch-markers {
   position: relative;
-  height: 16px;
+  height: 24px;
   font-size: 0.65rem;
   color: var(--color-light-on-surface-muted);
   font-variant-numeric: tabular-nums;
 }
 
+.batch-tick {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(18, 19, 26, 0.24);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: background-color var(--motion-state), height var(--motion-state);
+}
+
+.batch-tick.locked {
+  background: rgba(20, 108, 56, 0.72);
+  height: 6px;
+}
+
+.batch-tick.is-hovered {
+  background: var(--color-primary);
+  height: 7px;
+}
+
+.batch-tick.locked.is-hovered {
+  background: #146c38;
+}
+
 .batch-marker {
   position: absolute;
-  transform: translateX(-50%);
+  top: 7px;
   white-space: nowrap;
   cursor: pointer;
   padding: 1px 5px;
   border-radius: 4px;
+  line-height: 1.25;
   transition: color var(--motion-state), background-color var(--motion-state);
 }
 
