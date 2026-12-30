@@ -667,14 +667,14 @@ section h2 {
 
 .figure-pair-cdf {
   display: grid;
-  grid-template-columns: minmax(0, 1.83fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr);
   gap: var(--gutter);
   align-items: stretch;
 }
 
 .figure-pair-obrc {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+  grid-template-columns: minmax(0, 1.01fr) minmax(0, 1fr);
   gap: var(--gutter);
   align-items: stretch;
 }

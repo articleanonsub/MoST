@@ -7,12 +7,12 @@
   <meta name="description" content="MoST: Zero-Shot Monocular Semantic Topological Localization in Underground Parking Lots — visual-database-free monocular streaming global initialization with GP-MPP and OBRC.">
   <title>MoST — Zero-Shot Monocular Semantic Topological Localization</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=glass6">
-  <link rel="stylesheet" href="presentation.css?v=glass6">
-  <script src="site-config.js?v=glass6" defer></script>
-  <script src="i18n.js?v=glass6" defer></script>
-  <script src="demo-player.js?v=glass6" defer></script>
-  <script src="script.js?v=glass6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=glass7">
+  <link rel="stylesheet" href="presentation.css?v=glass7">
+  <script src="site-config.js?v=glass7" defer></script>
+  <script src="i18n.js?v=glass7" defer></script>
+  <script src="demo-player.js?v=glass7" defer></script>
+  <script src="script.js?v=glass7" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -481,24 +481,24 @@
         <div class="figure-pair-cdf">
           <figure class="figure-card">
             <img
-              src="assets/figs/fig4_error_cdf.png"
-              alt="Error cumulative distribution curves across 12 methods"
+              src="assets/figs/fig4_error_cdf.png?v=glass7"
+              alt="Converged-set empirical CDFs of trajectory ATE and terminal heading error across 12 methods"
               class="js-lightbox-img"
-              data-caption="Localization Error CDF (Trajectory ATE & Terminal Heading)."
+              data-caption="Converged-Set Empirical CDFs of (a) Trajectory ATE & (b) Terminal Heading Error (5 m / 15° tolerances)."
             >
             <figcaption>
-              <strong data-i18n="fig4.cap_title">Localization Error CDF (ATE &amp; Heading)</strong>
+              <strong data-i18n="fig4.cap_title">Converged-Set Empirical CDFs (ATE &amp; Heading Error)</strong>
             </figcaption>
           </figure>
           <figure class="figure-card">
             <img
-              src="assets/figs/fig5_accuracy_resources.png"
-              alt="Edge accuracy vs GPU Pareto frontier and latency breakdown"
+              src="assets/figs/fig5_accuracy_resources.png?v=glass7"
+              alt="Edge accuracy vs GPU utilization trade-off and per-frame latency breakdown"
               class="js-lightbox-img"
-              data-caption="Edge Accuracy–GPU Efficiency Pareto Frontier & Per-Frame Runtime Breakdown."
+              data-caption="Edge Trade-off & Latency: (a) F1 vs. GPU Load (<22% Edge Budget); (b) MoST Mean Per-Frame Breakdown (71.7 ms, 13.95 FPS)."
             >
             <figcaption>
-              <strong data-i18n="fig5.cap_title">Edge Accuracy–GPU Efficiency &amp; Runtime Breakdown</strong>
+              <strong data-i18n="fig5.cap_title">Edge F1–GPU Trade-off &amp; Per-Frame Latency Breakdown</strong>
             </figcaption>
           </figure>
         </div>
@@ -510,11 +510,11 @@
       <div class="container-wide">
         <div class="section-header-center">
           <p class="eyebrow" data-i18n="sec4.eyebrow">Ablation Study &amp; Visual Results</p>
-          <h2 id="ablation-title" data-i18n="sec4.title">Component Ablation, OBRC Calibration &amp; Qualitative Results</h2>
+          <h2 id="ablation-title" data-i18n="sec4.title">Core-Module Ablation, OBRC Risk Bounds &amp; Viewpoint Stress Tests</h2>
         </div>
 
         <p class="table-subheading" data-i18n="abl.title">
-          Table 2 — Matched-Coverage Single-Component Ablation (~89.7% Lock Coverage, 300 Trajectories)
+          Table 2 — Deconfounded Core-Module Ablations (300 Trajectories, Matched Lock Coverage ≈ 89.7% except ‡)
         </p>
         <div class="table-wrap" style="margin-bottom:24px;">
           <table class="data-table">
@@ -533,79 +533,72 @@
             <tbody>
               <tr class="row-ours">
                 <td><span class="paradigm-badge ours" data-i18n="abl.m_full">Full Model</span></td>
-                <td><strong data-i18n="abl.v_full">MoST (Full)</strong></td>
+                <td><strong data-i18n="abl.v_full">MoST (OBRC α=0.20)</strong></td>
                 <td class="best">80.0</td><td class="best">89.2</td><td class="best">84.4</td><td class="best">9.7</td><td class="best">1.25</td><td class="best">1.69</td>
               </tr>
               <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_nogp">w/o GP Non-Rigid Drift</td>
-                <td>77.7</td><td>86.9</td><td>82.0</td><td>11.7</td><td>1.35</td><td>2.20</td>
+                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Model</span></td>
+                <td data-i18n="abl.v_nogpaniso">w/o GP drift &amp; anisotropic cov.</td>
+                <td>76.0</td><td>85.1</td><td>80.3</td><td>13.3</td><td>1.51</td><td>2.34</td>
               </tr>
               <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_noaniso">w/o Anisotropic Obs. Covariance</td>
-                <td>78.0</td><td>87.3</td><td>82.4</td><td>11.3</td><td>1.31</td><td>2.24</td>
+                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Model</span></td>
+                <td data-i18n="abl.v_noknn">w/o inhomogeneous k-NN density</td>
+                <td class="second">77.7</td><td class="second">86.6</td><td class="second">81.9</td><td class="second">12.0</td><td>1.36</td><td>2.14</td>
               </tr>
               <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_noknn">w/o Non-Homogeneous k-NN Density</td>
-                <td>78.3</td><td>87.4</td><td>82.6</td><td>11.3</td><td>1.36</td><td>2.14</td>
+                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Model</span></td>
+                <td data-i18n="abl.v_nomark">w/o semantic-orientation mark LL</td>
+                <td>60.0</td><td>67.2</td><td>63.4</td><td>29.3</td><td>2.05</td><td>3.54</td>
               </tr>
               <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_nomark">w/o Semantic &amp; Orientation Marks</td>
-                <td>60.0</td><td>66.9</td><td>63.3</td><td>29.7</td><td>2.05</td><td>3.47</td>
+                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Model</span></td>
+                <td data-i18n="abl.v_nopen">w/o false-corridor penalties</td>
+                <td>73.7</td><td>81.9</td><td>77.5</td><td>16.3</td><td>1.51</td><td class="second">1.73</td>
               </tr>
               <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_gp">GP-MPP Modeling</span></td>
-                <td data-i18n="abl.v_nopen">w/o False-Corridor Penalties</td>
-                <td>73.3</td><td>81.8</td><td>77.3</td><td>16.3</td><td>1.53</td><td>1.81</td>
+                <td><span class="paradigm-badge" data-i18n="abl.m_sol">Multi-Hypothesis</span></td>
+                <td data-i18n="abl.v_noref">w/o 4-DoF pose refinement</td>
+                <td>76.3</td><td>85.1</td><td>80.5</td><td>13.3</td><td class="second">1.35</td><td>1.86</td>
               </tr>
               <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_sol">Multi-Hyp. Solver</span></td>
-                <td data-i18n="abl.v_nocarry">w/o Cross-Batch Mode Carryover</td>
-                <td class="second">79.3</td><td class="second">88.8</td><td class="second">83.8</td><td class="second">10.0</td><td>1.29</td><td class="second">1.73</td>
+                <td><span class="paradigm-badge" data-i18n="abl.m_lock">OBRC Locking</span></td>
+                <td data-i18n="abl.v_static2thr">w/o dual update, static 2-thr (η=0, 62.0% cov.)‡</td>
+                <td>61.0</td><td>98.4</td><td>75.3</td><td>1.0</td><td>1.77</td><td>4.10</td>
               </tr>
               <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_sol">Multi-Hyp. Solver</span></td>
-                <td data-i18n="abl.v_noref">w/o 4-DoF Centroid Refinement</td>
-                <td>76.3</td><td>85.1</td><td>80.5</td><td>13.3</td><td>1.35</td><td>1.86</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_sol">Multi-Hyp. Solver</span></td>
-                <td data-i18n="abl.v_noagg">w/o Primary Corridor Aggregation</td>
-                <td>79.0</td><td>88.1</td><td>83.3</td><td>10.7</td><td class="second">1.27</td><td class="second">1.73</td>
-              </tr>
-              <tr>
-                <td><span class="paradigm-badge" data-i18n="abl.m_lock">Trajectory Lock</span></td>
-                <td data-i18n="abl.v_noobrc">w/o OBRC (Fixed Single Threshold)</td>
-                <td>60.3</td><td>67.5</td><td>63.7</td><td>29.0</td><td>1.97</td><td>4.23</td>
+                <td><span class="paradigm-badge" data-i18n="abl.m_lock">OBRC Locking</span></td>
+                <td data-i18n="abl.v_noobrc">w/o dual-branch, fixed single thr., matched cov.</td>
+                <td>64.7</td><td>72.1</td><td>68.2</td><td>25.0</td><td>1.79</td><td>3.38</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="table-footnote" data-i18n="abl.note">
+          ‡ Keeps the same dual-branch gate (α_on = 0.08, Q ≥ 3, Q_rare ≥ 1) and fallback budget (τ_fin = 2/3·α), disabling only the online dual update (η = 0; 62.0% lock coverage). Best/second highlights are ranked across matched-coverage (≈ 89.7%) variants.
+        </p>
 
         <div class="figure-pair-obrc" style="margin-bottom:24px;">
           <figure class="figure-card">
             <img
-              src="assets/figs/fig6_obrc_calibration.png"
-              alt="OBRC empirical false-lock rate across target risk levels"
+              src="assets/figs/fig6_obrc_merged.png?v=glass7"
+              alt="Five-tier OBRC recall gain over static 2-threshold baseline and natural vs. 50-permutation false-lock envelopes"
               class="js-lightbox-img"
-              data-caption="OBRC Empirical False-Lock Rate Control across 5 target risk levels and 50 random permutations."
+              data-caption="Five-Tier OBRC Recall Gain over Static 2-Thr (top) & Natural vs. 50-Permutation FL Envelopes (bottom)."
             >
             <figcaption>
-              <strong data-i18n="fig6.cap_title">OBRC Empirical False-Lock Rate Control</strong>
+              <strong data-i18n="fig6.cap_title">Five-Tier OBRC Recall Gain &amp; 50-Permutation FL Envelopes</strong>
             </figcaption>
           </figure>
           <figure class="figure-card">
             <img
-              src="assets/figs/fig7a_height_recovery.png"
-              alt="Calibration-free camera height recovery under 0.6x to 1.4x scale perturbations"
+              src="assets/figs/fig7_height_stress_merged.png?v=glass7"
+              alt="Pure scale-bias vs. physically coupled viewpoint-degradation stress tests showing recall, FL, and median recovered scale"
               class="js-lightbox-img"
-              data-caption="Uncalibrated Camera-Height Blind Recovery (0.6×–1.4× scale sweep)."
+              data-caption="Pure Scale-Bias vs. Physically Coupled Viewpoint Stress Tests: Recall & FL (left) and Median Recovered Scale with IQR (right)."
             >
             <figcaption>
-              <strong data-i18n="fig7.cap_title">Uncalibrated Camera-Height Blind Recovery (0.6×–1.4×)</strong>
+              <strong data-i18n="fig7.cap_title">Pure Scale-Bias vs. Physically Coupled Viewpoint Stress Tests</strong>
             </figcaption>
           </figure>
         </div>

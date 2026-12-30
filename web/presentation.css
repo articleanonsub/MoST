@@ -721,6 +721,15 @@
   color: var(--color-light-on-surface-muted);
 }
 
+.table-footnote {
+  margin: -14px auto 24px;
+  max-width: 1020px;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--color-light-on-surface-muted);
+}
+
 /* ==================== 05. CODE & DATASET LIQUID GLASS CARDS ==================== */
 .release-card {
   background: var(--glass-bg-strong);
