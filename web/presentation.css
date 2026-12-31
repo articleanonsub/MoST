@@ -938,7 +938,7 @@
 }
 
 .ic-legend-txt {
-  font-size: 10.8px;
+  font-size: 13.2px;
   font-weight: 500;
   fill: #1e293b;
 }
@@ -946,6 +946,22 @@
 .ic-legend-txt.is-bold {
   font-weight: 700;
   fill: #12131a;
+}
+
+.ic-legend-fig4 {
+  font-size: 15.2px;
+}
+
+.ic-legend-fig5 {
+  font-size: 13.4px;
+}
+
+.ic-legend-fig6 {
+  font-size: 13.0px;
+}
+
+.ic-legend-fig7 {
+  font-size: 12.8px;
 }
 
 .ic-annot-bold {

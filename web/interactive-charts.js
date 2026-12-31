@@ -317,11 +317,11 @@
       }
     });
 
-    // Top 4x3 framed legend
-    const legX = 12, legY = 8, legW = W - 24, legH = 82;
+    // Top 4x3 framed legend (paper-proportional scale)
+    const legX = 10, legY = 6, legW = W - 20, legH = 96;
     el("rect", {
-      x: legX, y: legY, width: legW, height: legH, rx: 10,
-      fill: "rgba(255,255,255,0.94)", stroke: "#d4dce8", "stroke-width": 1,
+      x: legX, y: legY, width: legW, height: legH, rx: 11,
+      fill: "rgba(255,255,255,0.95)", stroke: "#d4dce8", "stroke-width": 1,
     }, svg);
 
     const legendGrid = [
@@ -330,30 +330,30 @@
       ["Semantic-MCL", "TEASER++", "X-View", "MSG-Loc"],
     ];
 
-    const colW = (legW - 20) / 4;
-    const rowH = 24;
+    const colW = (legW - 16) / 4;
+    const rowH = 29;
     legendGrid.forEach((row, ri) => {
       row.forEach((id, ci) => {
         const m = byId[id];
         if (!m) return;
-        const x0 = legX + 12 + ci * colW;
-        const y0 = legY + 18 + ri * rowH;
+        const x0 = legX + 10 + ci * colW;
+        const y0 = legY + 21 + ri * rowH;
         const g = el("g", { class: "ic-legend-item", "data-series": id }, svg);
         el("rect", {
-          x: x0 - 4, y: y0 - 11, width: colW - 8, height: 22, rx: 6,
+          x: x0 - 4, y: y0 - 13, width: colW - 6, height: 26, rx: 7,
           class: "ic-legend-bg",
         }, g);
         el("line", {
-          x1: x0 + 2, y1: y0, x2: x0 + 24, y2: y0,
-          stroke: m.color, "stroke-width": m.is_hero ? 2.6 : 1.9,
+          x1: x0 + 2, y1: y0, x2: x0 + 28, y2: y0,
+          stroke: m.color, "stroke-width": m.is_hero ? 3.1 : 2.3,
           "stroke-dasharray": m.dash || null,
         }, g);
-        addMarker(g, FIG4_SHAPES[id] || "o", x0 + 13, y0, m.is_hero ? 4.4 : 3.5, {
-          fill: "#ffffff", stroke: m.color, "stroke-width": 1.6,
+        addMarker(g, FIG4_SHAPES[id] || "o", x0 + 15, y0, m.is_hero ? 5.8 : 4.7, {
+          fill: "#ffffff", stroke: m.color, "stroke-width": 1.9,
         });
         txt(m.label, {
-          x: x0 + 30, y: y0 + 4,
-          class: m.is_hero ? "ic-legend-txt is-bold" : "ic-legend-txt",
+          x: x0 + 34, y: y0 + 5.2,
+          class: m.is_hero ? "ic-legend-txt ic-legend-fig4 is-bold" : "ic-legend-txt ic-legend-fig4",
         }, g);
 
         g.addEventListener("mouseenter", (e) => {
@@ -405,7 +405,7 @@
         ticks: [0.5, 5, 50, 500],
         tickLabels: ["0.5", "5", "50", "500"],
         tol: 5.0, tolLabel: "5 m",
-        px: 64, py: 126, pw: 280, ph: 268,
+        px: 64, py: 134, pw: 280, ph: 260,
         showYLabels: true,
       },
       {
@@ -418,7 +418,7 @@
         ticks: [0.5, 3, 15, 90, 360],
         tickLabels: ["0.5", "3", "15", "90", "360"],
         tol: 15.0, tolLabel: "15°",
-        px: 382, py: 126, pw: 280, ph: 268,
+        px: 382, py: 134, pw: 280, ph: 260,
         showYLabels: false,
       },
     ];
@@ -751,11 +751,11 @@
     });
 
     // --- BOTTOM PANEL (b): Per-Frame Latency Breakdown ---
-    const bpx = 58, bpy = 310, bpw = 384, bph = 58;
+    const bpx = 58, bpy = 302, bpw = 384, bph = 54;
     const bxMap = (ms) => bpx + (ms / 74.5) * bpw;
 
     const titleB = txt(isZh() ? "(b) 单帧运行耗时拆解" : "(b) Per-Frame Latency Breakdown", {
-      x: bpx + bpw / 2, y: 298, "text-anchor": "middle", class: "ic-panel-title",
+      x: bpx + bpw / 2, y: 291, "text-anchor": "middle", class: "ic-panel-title",
     }, svg);
 
     // X grid
@@ -843,26 +843,26 @@
       accMs += st.ms;
     });
 
-    // Bottom 2-row interactive legend for latency stages
+    // Bottom 2-row interactive legend for latency stages (paper-proportional scale)
     const legRows = [
       [
-        { st: latency.stages[0], x: 34, w: 96 },
-        { st: latency.stages[1], x: 170, w: 96 },
-        { st: latency.stages[2], x: 300, w: 138 },
+        { st: latency.stages[0], x: 26, w: 96 },
+        { st: latency.stages[1], x: 168, w: 96 },
+        { st: latency.stages[2], x: 300, w: 146 },
       ],
       [
-        { st: latency.stages[3], x: 34, w: 235 },
-        { st: latency.stages[4], x: 282, w: 162 },
+        { st: latency.stages[3], x: 16, w: 266 },
+        { st: latency.stages[4], x: 290, w: 160 },
       ],
     ];
     legRows.forEach((row, ri) => {
-      const ly = 417 + ri * 21;
+      const ly = 411 + ri * 24;
       row.forEach(({ st, x, w }) => {
         const sid = `s:${st.id}`;
         const g = el("g", { class: "ic-legend-item", "data-series": sid }, svg);
-        el("rect", { x: x - 4, y: ly - 10, width: w, height: 19, rx: 5, class: "ic-legend-bg" }, g);
-        el("rect", { x, y: ly - 5, width: 12, height: 9, rx: 2, fill: st.color }, g);
-        const tn = txt(isZh() ? st.zh : st.en, { x: x + 17, y: ly + 3.5, class: "ic-legend-txt" }, g);
+        el("rect", { x: x - 4, y: ly - 11, width: w, height: 22, rx: 6, class: "ic-legend-bg" }, g);
+        el("rect", { x, y: ly - 6, width: 15, height: 11, rx: 2.2, fill: st.color }, g);
+        const tn = txt(isZh() ? st.zh : st.en, { x: x + 20, y: ly + 4.5, class: "ic-legend-txt ic-legend-fig5" }, g);
         stageLegNodes.push({ node: tn, en: st.en, zh: st.zh });
 
         g.addEventListener("mouseenter", (e) => {
@@ -952,17 +952,17 @@
 
     // Plot coordinates (Top Band: Gated Recall, Bottom Band: Empirical FL)
     const px = 66, pw = 486;
-    const topY = 82, topH = 154;
-    const botY = 256, botH = 136;
+    const topY = 92, topH = 148;
+    const botY = 258, botH = 134;
 
     const xMap = (a) => px + ((a - 2.0) / (28.8 - 2.0)) * pw;
     const yTop = (v) => topY + topH - ((v - 42.5) / (92.5 - 42.5)) * topH;
     const yBot = (v) => botY + botH - (v / 28.0) * botH;
 
-    // Top 3x2 Interactive Legend Box
-    const legX = 12, legY = 8, legW = W - 24, legH = 58;
+    // Top 3x2 Interactive Legend Box (paper-proportional scale)
+    const legX = 8, legY = 6, legW = W - 16, legH = 72;
     el("rect", {
-      x: legX, y: legY, width: legW, height: legH, rx: 10,
+      x: legX, y: legY, width: legW, height: legH, rx: 11,
       fill: "rgba(255,255,255,0.95)", stroke: "#d4dce8", "stroke-width": 1,
     }, svg);
 
@@ -1033,32 +1033,32 @@
       { sid: "internal_budget", col: 1, row: 1, kind: "dashdot-teal" },
       { sid: "perm_band", col: 2, row: 1, kind: "dot-tri" },
     ];
-    const colXs = [legX + 10, legX + 196, legX + 374];
-    const colWs = [182, 174, 166];
+    const colXs = [legX + 10, legX + 206, legX + 382];
+    const colWs = [192, 172, 170];
 
     legSpec.forEach((item) => {
       const x0 = colXs[item.col];
-      const y0 = legY + 18 + item.row * 24;
+      const y0 = legY + 23 + item.row * 29;
       const m = seriesMeta[item.sid];
       const g = el("g", { class: "ic-legend-item", "data-series": item.sid }, svg);
-      el("rect", { x: x0 - 4, y: y0 - 10, width: colWs[item.col], height: 21, rx: 6, class: "ic-legend-bg" }, g);
+      el("rect", { x: x0 - 4, y: y0 - 13, width: colWs[item.col], height: 26, rx: 7, class: "ic-legend-bg" }, g);
 
       if (item.kind === "line-dot") {
-        el("line", { x1: x0 + 2, y1: y0, x2: x0 + 22, y2: y0, stroke: F6.primary, "stroke-width": 2.4 }, g);
-        el("circle", { cx: x0 + 12, cy: y0, r: 4.2, fill: F6.primary, stroke: "#fff", "stroke-width": 1.2 }, g);
+        el("line", { x1: x0 + 1, y1: y0, x2: x0 + 25, y2: y0, stroke: F6.primary, "stroke-width": 2.8 }, g);
+        el("circle", { cx: x0 + 13, cy: y0, r: 5.0, fill: F6.primary, stroke: "#fff", "stroke-width": 1.4 }, g);
       } else if (item.kind === "sq") {
-        addMarker(g, "s", x0 + 12, y0, 4.0, { fill: F6.sec, stroke: "#fff", "stroke-width": 1.0 });
+        addMarker(g, "s", x0 + 12, y0, 4.8, { fill: F6.sec, stroke: "#fff", "stroke-width": 1.2 });
       } else if (item.kind === "dia") {
-        addMarker(g, "D", x0 + 12, y0, 4.2, { fill: F6.neut, stroke: "#fff", "stroke-width": 1.0 });
+        addMarker(g, "D", x0 + 12, y0, 5.2, { fill: F6.neut, stroke: "#fff", "stroke-width": 1.2 });
       } else if (item.kind === "dash-red") {
-        el("line", { x1: x0 + 2, y1: y0, x2: x0 + 22, y2: y0, stroke: F6.risk, "stroke-width": 2.2, "stroke-dasharray": "5,3" }, g);
+        el("line", { x1: x0 + 1, y1: y0, x2: x0 + 25, y2: y0, stroke: F6.risk, "stroke-width": 2.6, "stroke-dasharray": "6,3.2" }, g);
       } else if (item.kind === "dashdot-teal") {
-        el("line", { x1: x0 + 2, y1: y0, x2: x0 + 22, y2: y0, stroke: F6.teal, "stroke-width": 2.0, "stroke-dasharray": "6,2.5,1.8,2.5" }, g);
+        el("line", { x1: x0 + 1, y1: y0, x2: x0 + 25, y2: y0, stroke: F6.teal, "stroke-width": 2.4, "stroke-dasharray": "7,2.8,2,2.8" }, g);
       } else if (item.kind === "dot-tri") {
-        el("line", { x1: x0 + 2, y1: y0, x2: x0 + 22, y2: y0, stroke: F6.mid, "stroke-width": 1.9, "stroke-dasharray": "2,2.2" }, g);
-        addMarker(g, "^", x0 + 12, y0, 4.0, { fill: F6.mid, stroke: "#fff", "stroke-width": 0.9 });
+        el("line", { x1: x0 + 1, y1: y0, x2: x0 + 25, y2: y0, stroke: F6.mid, "stroke-width": 2.2, "stroke-dasharray": "2.4,2.4" }, g);
+        addMarker(g, "^", x0 + 13, y0, 4.8, { fill: F6.mid, stroke: "#fff", "stroke-width": 1.1 });
       }
-      txt(m.en, { x: x0 + 27, y: y0 + 4, class: "ic-legend-txt" }, g);
+      txt(m.en, { x: x0 + 29, y: y0 + 4.5, class: "ic-legend-txt ic-legend-fig6" }, g);
 
       g.addEventListener("mouseenter", (e) => {
         ctrl.setHover(item.sid);
@@ -1345,7 +1345,7 @@
       }
     });
 
-    const px = 64, py = 82, pw = 424, ph = 294;
+    const px = 64, py = 92, pw = 424, ph = 284;
     const xMap = (idx) => px + ((idx - -0.52) / (4.92 - -0.52)) * pw;
     const yLeft = (v) => py + ph - ((v - -27.5) / (97.0 - -27.5)) * ph;
     const yRight = (v) => py + ph - ((v - 0.15) / (2.68 - 0.15)) * ph;
@@ -1401,46 +1401,46 @@
       `;
     }
 
-    // Framed 2-row Top Legend
-    const legX = 12, legY = 8, legW = W - 24, legH = 58;
+    // Framed 2-row Top Legend (paper-proportional scale)
+    const legX = 8, legY = 6, legW = W - 16, legH = 72;
     el("rect", {
-      x: legX, y: legY, width: legW, height: legH, rx: 10,
+      x: legX, y: legY, width: legW, height: legH, rx: 11,
       fill: "rgba(255,255,255,0.95)", stroke: "#d4dce8", "stroke-width": 1,
     }, svg);
 
     const row1 = [
-      { sid: "pure_gated", x: legX + 12, w: 170, kind: "patch", fill: C2.barPure, op: C2.barPureAlpha },
-      { sid: "coup_gated", x: legX + 190, w: 184, kind: "patch", fill: C2.barCoup, stroke: C2.barCoupEdge },
-      { sid: "coup_fl20", x: legX + 382, w: 152, kind: "patch", fill: C2.fl20, op: C2.fl20Alpha },
+      { sid: "pure_gated", x: legX + 10, w: 174, kind: "patch", fill: C2.barPure, op: C2.barPureAlpha },
+      { sid: "coup_gated", x: legX + 190, w: 194, kind: "patch", fill: C2.barCoup, stroke: C2.barCoupEdge },
+      { sid: "coup_fl20", x: legX + 390, w: 156, kind: "patch", fill: C2.fl20, op: C2.fl20Alpha },
     ];
     const row2 = [
-      { sid: "coup_fl05", x: legX + 12, w: 146, kind: "patch", fill: C2.fl05, stroke: C2.fl05Edge },
-      { sid: "ideal_h", x: legX + 164, w: 126, kind: "dash", stroke: C2.ideal },
-      { sid: "pure_h", x: legX + 296, w: 126, kind: "line-dot", stroke: C2.pureLine },
-      { sid: "coup_h", x: legX + 428, w: 106, kind: "dia", stroke: C2.coupMk },
+      { sid: "coup_fl05", x: legX + 10, w: 156, kind: "patch", fill: C2.fl05, stroke: C2.fl05Edge },
+      { sid: "ideal_h", x: legX + 170, w: 126, kind: "dash", stroke: C2.ideal },
+      { sid: "pure_h", x: legX + 300, w: 128, kind: "line-dot", stroke: C2.pureLine },
+      { sid: "coup_h", x: legX + 432, w: 114, kind: "dia", stroke: C2.coupMk },
     ];
 
     [row1, row2].forEach((row, ri) => {
-      const y0 = legY + 18 + ri * 24;
+      const y0 = legY + 23 + ri * 29;
       row.forEach((it) => {
         const g = el("g", { class: "ic-legend-item", "data-series": it.sid }, svg);
-        el("rect", { x: it.x - 4, y: y0 - 10, width: it.w, height: 21, rx: 6, class: "ic-legend-bg" }, g);
+        el("rect", { x: it.x - 4, y: y0 - 13, width: it.w, height: 26, rx: 7, class: "ic-legend-bg" }, g);
         if (it.kind === "patch") {
           el("rect", {
-            x: it.x, y: y0 - 5, width: 14, height: 10, rx: 2,
+            x: it.x, y: y0 - 6, width: 16, height: 11.5, rx: 2.2,
             fill: it.fill, "fill-opacity": it.op ?? 1,
-            stroke: it.stroke || "none", "stroke-width": it.stroke ? 1.1 : 0,
+            stroke: it.stroke || "none", "stroke-width": it.stroke ? 1.2 : 0,
           }, g);
         } else if (it.kind === "dash") {
-          el("line", { x1: it.x, y1: y0, x2: it.x + 18, y2: y0, stroke: it.stroke, "stroke-width": 2.1, "stroke-dasharray": "5,3" }, g);
+          el("line", { x1: it.x, y1: y0, x2: it.x + 21, y2: y0, stroke: it.stroke, "stroke-width": 2.5, "stroke-dasharray": "5.5,3" }, g);
         } else if (it.kind === "line-dot") {
-          el("line", { x1: it.x, y1: y0, x2: it.x + 18, y2: y0, stroke: it.stroke, "stroke-width": 2.2 }, g);
-          el("circle", { cx: it.x + 9, cy: y0, r: 3.8, fill: it.stroke, stroke: "#fff", "stroke-width": 1.1 }, g);
+          el("line", { x1: it.x, y1: y0, x2: it.x + 21, y2: y0, stroke: it.stroke, "stroke-width": 2.6 }, g);
+          el("circle", { cx: it.x + 10.5, cy: y0, r: 4.5, fill: it.stroke, stroke: "#fff", "stroke-width": 1.3 }, g);
         } else if (it.kind === "dia") {
-          addMarker(g, "D", it.x + 8, y0, 4.4, { fill: "none", stroke: it.stroke, "stroke-width": 2.0 });
+          addMarker(g, "D", it.x + 8, y0, 5.4, { fill: "none", stroke: it.stroke, "stroke-width": 2.3 });
         }
-        const txOff = it.kind === "patch" ? 19 : (it.kind === "dia" ? 18 : 23);
-        txt(seriesMeta[it.sid].en, { x: it.x + txOff, y: y0 + 4, class: "ic-legend-txt" }, g);
+        const txOff = it.kind === "patch" ? 21 : (it.kind === "dia" ? 19 : 25);
+        txt(seriesMeta[it.sid].en, { x: it.x + txOff, y: y0 + 4.5, class: "ic-legend-txt ic-legend-fig7" }, g);
 
         g.addEventListener("mouseenter", (e) => {
           ctrl.setHover(it.sid);
