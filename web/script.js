@@ -155,6 +155,7 @@
           const match = cat === "all" || tr.dataset.cat === cat || (cat !== "all" && tr.dataset.cat === "ours");
           tr.classList.toggle("is-hidden", !match);
         });
+        window.dispatchEvent(new CustomEvent("most:paradigmfilter", { detail: { cat } }));
       });
     });
   }

@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#FBFBFD">
   <meta name="description" content="MoST: Zero-Shot Monocular Semantic Topological Localization in Underground Parking Lots — visual-database-free monocular streaming global initialization with GP-MPP and OBRC.">
   <title>MoST — Zero-Shot Monocular Semantic Topological Localization</title>
-  <link rel="icon" href="assets/favicon.svg?v=glass8" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=glass8">
-  <link rel="stylesheet" href="presentation.css?v=glass8">
-  <script src="site-config.js?v=glass8" defer></script>
-  <script src="i18n.js?v=glass8" defer></script>
-  <script src="demo-player.js?v=glass8" defer></script>
-  <script src="script.js?v=glass8" defer></script>
+  <link rel="icon" href="assets/favicon.svg?v=glass11" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=glass11">
+  <link rel="stylesheet" href="presentation.css?v=glass11">
+  <script src="site-config.js?v=glass11" defer></script>
+  <script src="i18n.js?v=glass11" defer></script>
+  <script src="demo-player.js?v=glass11" defer></script>
+  <script src="interactive-charts.js?v=glass11" defer></script>
+  <script src="script.js?v=glass11" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -21,7 +22,7 @@
   <nav class="apple-nav" aria-label="Primary navigation">
     <div class="container-wide apple-nav-inner">
       <a class="nav-brand" href="#top" aria-label="MoST home">
-        <img class="nav-brand-icon" src="assets/favicon.svg?v=glass8" alt="" aria-hidden="true" width="24" height="24">
+        <img class="nav-brand-icon" src="assets/favicon.svg?v=glass11" alt="" aria-hidden="true" width="24" height="24">
         <span>MoST</span>
       </a>
 
@@ -480,23 +481,13 @@
 
         <div class="figure-pair-cdf">
           <figure class="figure-card">
-            <img
-              src="assets/figs/fig4_error_cdf.png?v=glass8"
-              alt="Converged-set empirical CDFs of trajectory ATE and terminal heading error across 12 methods"
-              class="js-lightbox-img"
-              data-caption="Converged-Set Empirical CDFs of (a) Trajectory ATE & (b) Terminal Heading Error (5 m / 15° tolerances)."
-            >
+            <div class="ic-host" id="chart-fig4"></div>
             <figcaption>
               <strong data-i18n="fig4.cap_title">Converged-Set Empirical CDFs (ATE &amp; Heading Error)</strong>
             </figcaption>
           </figure>
           <figure class="figure-card">
-            <img
-              src="assets/figs/fig5_accuracy_resources.png?v=glass8"
-              alt="Edge accuracy vs GPU utilization trade-off and per-frame latency breakdown"
-              class="js-lightbox-img"
-              data-caption="Edge Trade-off & Latency: (a) F1 vs. GPU Load (<22% Edge Budget); (b) MoST Mean Per-Frame Breakdown (71.7 ms, 13.95 FPS)."
-            >
+            <div class="ic-host" id="chart-fig5"></div>
             <figcaption>
               <strong data-i18n="fig5.cap_title">Edge F1–GPU Trade-off &amp; Per-Frame Latency Breakdown</strong>
             </figcaption>
@@ -533,7 +524,7 @@
             <tbody>
               <tr class="row-ours">
                 <td><span class="paradigm-badge ours" data-i18n="abl.m_full">Full Model</span></td>
-                <td><strong data-i18n="abl.v_full">MoST (OBRC α=0.20)</strong></td>
+                <td><strong data-i18n="abl.v_full">MoST</strong></td>
                 <td class="best">80.0</td><td class="best">89.2</td><td class="best">84.4</td><td class="best">9.7</td><td class="best">1.25</td><td class="best">1.69</td>
               </tr>
               <tr>
@@ -580,23 +571,13 @@
 
         <div class="figure-pair-obrc" style="margin-bottom:24px;">
           <figure class="figure-card">
-            <img
-              src="assets/figs/fig6_obrc_merged.png?v=glass8"
-              alt="Five-tier OBRC recall gain over static 2-threshold baseline and natural vs. 50-permutation false-lock envelopes"
-              class="js-lightbox-img"
-              data-caption="Five-Tier OBRC Recall Gain over Static 2-Thr (top) & Natural vs. 50-Permutation FL Envelopes (bottom)."
-            >
+            <div class="ic-host" id="chart-fig6"></div>
             <figcaption>
               <strong data-i18n="fig6.cap_title">Five-Tier OBRC Recall Gain &amp; 50-Permutation FL Envelopes</strong>
             </figcaption>
           </figure>
           <figure class="figure-card">
-            <img
-              src="assets/figs/fig7_height_stress_merged.png?v=glass8"
-              alt="Pure scale-bias vs. physically coupled viewpoint-degradation stress tests showing recall, FL, and median recovered scale"
-              class="js-lightbox-img"
-              data-caption="Pure Scale-Bias vs. Physically Coupled Viewpoint Stress Tests: Recall & FL (left) and Median Recovered Scale with IQR (right)."
-            >
+            <div class="ic-host" id="chart-fig7"></div>
             <figcaption>
               <strong data-i18n="fig7.cap_title">Pure Scale-Bias vs. Physically Coupled Viewpoint Stress Tests</strong>
             </figcaption>
